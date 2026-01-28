@@ -1,0 +1,7 @@
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold leading-7 text-gray-900 mb-2">New Clinical Note</h1>
+  <p class="text-sm text-gray-500 mb-6">
+    Appointment: <%= @appointment.calendar_title %> - <%= @appointment.starts_at.strftime("%B %d, %Y at %I:%M %p") %>
+  </p>
+  <%= render "form", clinical_note: @clinical_note %>
+</div>

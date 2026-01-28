@@ -1,0 +1,96 @@
+<div class="space-y-6">
+  <div class="md:flex md:items-center md:justify-between">
+    <div class="min-w-0 flex-1">
+      <h1 class="text-2xl font-bold leading-7 text-gray-900">
+        Appointment: <%= @appointment.calendar_title %>
+      </h1>
+    </div>
+    <div class="mt-4 flex space-x-3 md:ml-4 md:mt-0">
+      <% if @appointment.may_confirm? %>
+        <%= button_to "Confirm", confirm_appointment_path(@appointment), method: :post, class: "inline-flex items-center rounded-md bg-green-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-700" %>
+      <% end %>
+      <% if @appointment.may_start? %>
+        <%= button_to "Start", start_appointment_path(@appointment), method: :post, class: "inline-flex items-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700" %>
+      <% end %>
+      <% if @appointment.may_complete? %>
+        <%= button_to "Complete", complete_appointment_path(@appointment), method: :post, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" %>
+      <% end %>
+      <% if @appointment.may_cancel? %>
+        <%= button_to "Cancel", cancel_appointment_path(@appointment), method: :post, class: "inline-flex items-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-700", data: { turbo_confirm: "Are you sure you want to cancel this appointment?" } %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="border-t border-gray-100">
+      <dl class="divide-y divide-gray-100">
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Status</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= appointment_status_class(@appointment.status) %>">
+              <%= @appointment.status.humanize %>
+            </span>
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Date & Time</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @appointment.starts_at.strftime("%B %d, %Y") %><br>
+            <%= @appointment.starts_at.strftime("%I:%M %p") %> - <%= @appointment.ends_at.strftime("%I:%M %p") %>
+            (<%= @appointment.duration_minutes %> minutes)
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Service Type</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @appointment.service_type.name %>
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Therapist</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @appointment.user.email_address %>
+          </dd>
+        </div>
+        <% if @appointment.cancellation_reason.present? %>
+          <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-900">Cancellation Reason</dt>
+            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+              <%= @appointment.cancellation_reason %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+      <h3 class="text-base font-semibold leading-6 text-gray-900">Clinical Note</h3>
+      <% if @appointment.clinical_note.nil? && @appointment.completed? %>
+        <%= link_to "Write Note", new_appointment_clinical_note_path(@appointment), class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" %>
+      <% elsif @appointment.clinical_note %>
+        <%= link_to "View Note", appointment_clinical_note_path(@appointment, @appointment.clinical_note), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
+      <% end %>
+    </div>
+    <div class="border-t border-gray-100 px-4 py-5 sm:px-6">
+      <% if @appointment.clinical_note %>
+        <p class="text-sm text-gray-700">
+          Status: <span class="font-medium"><%= @appointment.clinical_note.status.humanize %></span>
+          <% if @appointment.clinical_note.finalized? %>
+            (Finalized on <%= @appointment.clinical_note.finalized_at.strftime("%B %d, %Y") %>)
+          <% end %>
+        </p>
+      <% else %>
+        <p class="text-sm text-gray-500">No clinical note written yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex justify-between">
+    <%= link_to "Back to Appointments", appointments_path, class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
+    <% if @appointment.completed? && @appointment.invoice.nil? %>
+      <%= link_to "Create Invoice", new_invoice_path(appointment_id: @appointment.id, client_id: @appointment.client_id), class: "inline-flex items-center rounded-md bg-green-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-700" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,1591 @@
+<% content_for :head do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<% end %>
+
+<div class="landing-page">
+  <!-- Hero Section -->
+  <header class="hero">
+    <nav class="nav">
+      <div class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
+          <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
+        </svg>
+        <span class="nav-name">TherapyOS</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <%= link_to "Sign In", new_session_path, class: "nav-link" %>
+        <a href="#signup" class="nav-cta">Start Free Trial</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          HIPAA Compliant & Secure
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-line">More time for</span>
+          <span class="hero-title-emphasis">what matters</span>
+        </h1>
+        <p class="hero-subtitle">
+          Practice management designed for therapists who'd rather be present with clients than buried in paperwork. Scheduling, notes, and billing that simply works.
+        </p>
+        <div class="hero-actions">
+          <a href="#signup" class="btn-primary">
+            Start Your Free Trial
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#demo" class="btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 7L13 10L8 13V7Z" fill="currentColor"/>
+            </svg>
+            Watch Demo
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-text">Trusted by 2,000+ therapists</span>
+          <div class="trust-avatars">
+            <div class="trust-avatar" style="background: linear-gradient(135deg, #E8DDD4 0%, #C9B8A8 100%);">JM</div>
+            <div class="trust-avatar" style="background: linear-gradient(135deg, #D4E8DD 0%, #A8C9B8 100%);">SK</div>
+            <div class="trust-avatar" style="background: linear-gradient(135deg, #DDD4E8 0%, #B8A8C9 100%);">AR</div>
+            <div class="trust-avatar" style="background: linear-gradient(135deg, #E8E4D4 0%, #C9C0A8 100%);">TC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+      <div class="hero-card hero-card-calendar">
+        <div class="card-header">
+          <div class="card-dot"></div>
+          <span>Today's Schedule</span>
+        </div>
+        <div class="calendar-items">
+          <div class="calendar-item">
+            <span class="cal-time">9:00 AM</span>
+            <span class="cal-client">C-7X4K2M</span>
+            <span class="cal-type">Initial Consultation</span>
+          </div>
+          <div class="calendar-item active">
+            <span class="cal-time">10:30 AM</span>
+            <span class="cal-client">C-9P2L8N</span>
+            <span class="cal-type">Individual Therapy</span>
+          </div>
+          <div class="calendar-item">
+            <span class="cal-time">1:00 PM</span>
+            <span class="cal-client">C-3R5T7Q</span>
+            <span class="cal-type">Couples Session</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-note">
+        <div class="card-header">
+          <div class="card-dot green"></div>
+          <span>Session Note</span>
+        </div>
+        <div class="note-content">
+          <div class="note-line"></div>
+          <div class="note-line short"></div>
+          <div class="note-line"></div>
+          <div class="note-badge">Finalized</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none">
+        <path d="M0 120V60C240 20 480 0 720 20C960 40 1200 80 1440 60V120H0Z" fill="var(--color-cream)"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Problem/Solution Section -->
+  <section class="problem-section">
+    <div class="problem-container">
+      <div class="problem-content">
+        <span class="section-label">The Challenge</span>
+        <h2 class="problem-title">You didn't become a therapist to do <em>paperwork</em></h2>
+        <div class="problem-stats">
+          <div class="stat">
+            <span class="stat-number">11.4</span>
+            <span class="stat-label">hours per week spent on admin tasks by the average therapist</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">68%</span>
+            <span class="stat-label">of therapists report burnout from administrative burden</span>
+          </div>
+        </div>
+      </div>
+      <div class="solution-content">
+        <div class="solution-card">
+          <div class="solution-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 16L15 19L20 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Reclaim Your Hours</h3>
+          <p>Automated scheduling, one-click notes, and streamlined billing give you back the time you need for what truly matters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="features-header">
+      <span class="section-label">Features</span>
+      <h2 class="features-title">Everything you need,<br>nothing you don't</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card feature-large">
+        <div class="feature-visual scheduling-visual">
+          <div class="mini-calendar">
+            <div class="mini-cal-header">
+              <span>March 2026</span>
+            </div>
+            <div class="mini-cal-grid">
+              <% 28.times do |i| %>
+                <div class="mini-cal-day <%= 'active' if [8, 10, 12, 15, 17, 19, 22, 24].include?(i+1) %> <%= 'today' if i+1 == 15 %>"><%= i + 1 %></div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <div class="feature-icon sage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3 9H21" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 4V9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 4V9" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Effortless Scheduling</h3>
+          <p>Set your availability once. Clients book themselves. Automatic reminders reduce no-shows by 40%.</p>
+          <ul class="feature-list">
+            <li>Recurring availability patterns</li>
+            <li>Buffer time between sessions</li>
+            <li>Client self-booking portal</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon terracotta">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M20 21C20 16.5817 16.4183 13 12 13C7.58172 13 4 16.5817 4 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Secure Client Records</h3>
+        <p>All client data encrypted at rest. Privacy identifiers protect names in your calendar. HIPAA compliant by design.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon warm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 2V8H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 13H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8 17H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Clinical Notes</h3>
+        <p>Write once, finalize forever. Immutable records with amendment trails for compliance. Templates save you hours.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon lavender">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 10H22" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Simple Billing</h3>
+        <p>Generate invoices from completed sessions. Integrated payment processing. Automatic receipts and records.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon sage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Consent Tracking</h3>
+        <p>Digital consent forms with version tracking. Know exactly what each client has agreed to and when.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Section -->
+  <section class="privacy-section">
+    <div class="privacy-container">
+      <div class="privacy-visual">
+        <div class="shield-graphic">
+          <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+            <path d="M60 10L10 30V70C10 100 35 125 60 130C85 125 110 100 110 70V30L60 10Z" stroke="var(--color-sage)" stroke-width="3" fill="var(--color-sage)" fill-opacity="0.1"/>
+            <path d="M45 70L55 80L75 55" stroke="var(--color-sage)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="privacy-content">
+        <span class="section-label">Security First</span>
+        <h2 class="privacy-title">Your clients' trust,<br>protected by design</h2>
+        <div class="privacy-points">
+          <div class="privacy-point">
+            <div class="point-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>HIPAA & PIPEDA Compliant</strong>
+              <p>Built from the ground up to meet healthcare privacy requirements.</p>
+            </div>
+          </div>
+          <div class="privacy-point">
+            <div class="point-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>End-to-End Encryption</strong>
+              <p>All sensitive data encrypted at rest and in transit. Not even we can read it.</p>
+            </div>
+          </div>
+          <div class="privacy-point">
+            <div class="point-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Complete Audit Trail</strong>
+              <p>Immutable logs of all actions. Know who accessed what and when.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="testimonials-header">
+      <span class="section-label">Testimonials</span>
+      <h2 class="testimonials-title">Loved by therapists<br>who love their work</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">
+          "I went from spending my Sunday evenings on paperwork to actually having a weekend. TherapyOS just <em>gets</em> how therapists work."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div class="author-info">
+            <strong>Dr. Jennifer Mills</strong>
+            <span>Clinical Psychologist, Private Practice</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card featured">
+        <div class="testimonial-quote">
+          "The privacy features gave me peace of mind I didn't know I was missing. My clients' trust is my most valuable asset, and TherapyOS protects it."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div class="author-info">
+            <strong>Marcus Rodriguez, LMFT</strong>
+            <span>Marriage & Family Therapist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote">
+          "Finally, software that doesn't feel like it was designed for a hospital IT department. It's simple, beautiful, and actually enjoyable to use."
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div class="author-info">
+            <strong>Sarah Kim, LPC</strong>
+            <span>Licensed Professional Counselor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-header">
+      <span class="section-label">Simple Pricing</span>
+      <h2 class="pricing-title">One plan. Everything included.</h2>
+      <p class="pricing-subtitle">No hidden fees. No per-client charges. No feature gating.</p>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-main">
+        <div class="price">
+          <span class="price-currency">$</span>
+          <span class="price-amount">49</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p class="pricing-description">Everything you need to run your practice with confidence.</p>
+        <a href="#signup" class="btn-primary full-width">
+          Start 14-Day Free Trial
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <span class="pricing-note">No credit card required</span>
+      </div>
+      <div class="pricing-features">
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unlimited clients</span>
+        </div>
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Unlimited appointments</span>
+        </div>
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Clinical notes & amendments</span>
+        </div>
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Invoicing & payments</span>
+        </div>
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>HIPAA compliance</span>
+        </div>
+        <div class="pricing-feature">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="var(--color-sage)" stroke-width="1.5"/>
+            <path d="M7 10L9 12L13 8" stroke="var(--color-sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Email & chat support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-section" id="signup">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to reclaim your time?</h2>
+      <p class="cta-subtitle">Join thousands of therapists who've simplified their practice.</p>
+      <form class="cta-form" action="#" method="post">
+        <input type="email" placeholder="Enter your email" class="cta-input" required>
+        <button type="submit" class="btn-primary">Get Started Free</button>
+      </form>
+      <p class="cta-note">14-day free trial. No credit card required. Cancel anytime.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <svg class="nav-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
+            <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
+          </svg>
+          <span class="nav-name">TherapyOS</span>
+        </div>
+        <p>Practice management for therapists who care.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#demo">Demo</a>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">BAA</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TherapyOS. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<style>
+  :root {
+    --color-sage: #7A9E7E;
+    --color-sage-dark: #5C7D5F;
+    --color-sage-light: #E8F0E9;
+    --color-cream: #FAF8F5;
+    --color-warm: #F5EDE6;
+    --color-terracotta: #C4856A;
+    --color-terracotta-light: #F5E8E2;
+    --color-lavender: #9B8AA6;
+    --color-lavender-light: #F0EDF3;
+    --color-text: #2D3B2E;
+    --color-text-muted: #5C6B5D;
+    --color-text-light: #8A968B;
+    --color-border: #E5E0DB;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .landing-page {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+    background: var(--color-cream);
+    overflow-x: hidden;
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .nav-logo {
+    width: 40px;
+    height: 40px;
+    color: var(--color-sage);
+  }
+
+  .nav-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .nav-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+  }
+
+  .nav-cta {
+    background: var(--color-sage);
+    color: white;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--color-sage-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, var(--color-sage-light) 0%, var(--color-cream) 100%);
+    padding-bottom: var(--space-2xl);
+    min-height: 100vh;
+  }
+
+  .hero-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-xl) 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: white;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-sage-dark);
+    margin-bottom: var(--space-md);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+  }
+
+  .hero-title-line {
+    display: block;
+    color: var(--color-text);
+  }
+
+  .hero-title-emphasis {
+    display: block;
+    color: var(--color-sage);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 500px;
+    margin-bottom: var(--space-lg);
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: var(--color-sage);
+    color: white;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-sage-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(122, 158, 126, 0.3);
+  }
+
+  .btn-primary.full-width {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: white;
+    color: var(--color-text);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-warm);
+    border-color: var(--color-text-light);
+  }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+  }
+
+  .trust-text {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .trust-avatars {
+    display: flex;
+  }
+
+  .trust-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-left: -8px;
+    border: 2px solid white;
+  }
+
+  .trust-avatar:first-child {
+    margin-left: 0;
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .hero-card-calendar {
+    transform: rotate(-2deg);
+  }
+
+  .hero-card-note {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 200px;
+    transform: rotate(3deg);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .card-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--color-terracotta);
+    border-radius: 50%;
+  }
+
+  .card-dot.green {
+    background: var(--color-sage);
+  }
+
+  .calendar-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .calendar-item {
+    display: grid;
+    grid-template-columns: 80px 90px 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-cream);
+    font-size: 0.875rem;
+  }
+
+  .calendar-item.active {
+    background: var(--color-sage-light);
+    border: 1px solid var(--color-sage);
+  }
+
+  .cal-time {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .cal-client {
+    color: var(--color-text-muted);
+    font-family: monospace;
+  }
+
+  .cal-type {
+    color: var(--color-text-light);
+  }
+
+  .note-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .note-line {
+    height: 8px;
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+
+  .note-line.short {
+    width: 60%;
+  }
+
+  .note-badge {
+    display: inline-block;
+    background: var(--color-sage-light);
+    color: var(--color-sage-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-xs);
+    width: fit-content;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+  }
+
+  .hero-wave svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Problem Section */
+  .problem-section {
+    background: var(--color-cream);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .problem-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-sm);
+  }
+
+  .problem-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--space-lg);
+  }
+
+  .problem-title em {
+    color: var(--color-terracotta);
+  }
+
+  .problem-stats {
+    display: flex;
+    gap: var(--space-xl);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--color-terracotta);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    max-width: 200px;
+  }
+
+  .solution-card {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .solution-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--color-sage-light);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-sage);
+    margin-bottom: var(--space-md);
+  }
+
+  .solution-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .solution-card p {
+    color: var(--color-text-muted);
+  }
+
+  /* Features Section */
+  .features-section {
+    background: var(--color-warm);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .features-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .features-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .feature-card {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .feature-card.feature-large {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .feature-icon.sage {
+    background: var(--color-sage-light);
+    color: var(--color-sage);
+  }
+
+  .feature-icon.terracotta {
+    background: var(--color-terracotta-light);
+    color: var(--color-terracotta);
+  }
+
+  .feature-icon.warm {
+    background: #FDF6EE;
+    color: #C4976A;
+  }
+
+  .feature-icon.lavender {
+    background: var(--color-lavender-light);
+    color: var(--color-lavender);
+  }
+
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .feature-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: var(--space-md);
+  }
+
+  .feature-list li {
+    padding: var(--space-xs) 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .feature-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--color-sage);
+    border-radius: 50%;
+  }
+
+  .feature-visual {
+    background: var(--color-sage-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mini-calendar {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm);
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .mini-cal-header {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    font-size: 0.875rem;
+  }
+
+  .mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .mini-cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    color: var(--color-text-muted);
+  }
+
+  .mini-cal-day.active {
+    background: var(--color-sage-light);
+    color: var(--color-sage-dark);
+    font-weight: 600;
+  }
+
+  .mini-cal-day.today {
+    background: var(--color-sage);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Privacy Section */
+  .privacy-section {
+    background: var(--color-cream);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .privacy-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .privacy-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .shield-graphic {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .privacy-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--space-lg);
+  }
+
+  .privacy-points {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .privacy-point {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  .point-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-sage-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-sage);
+    flex-shrink: 0;
+  }
+
+  .privacy-point strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .privacy-point p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* Testimonials */
+  .testimonials-section {
+    background: var(--color-sage-light);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .testimonials-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .testimonials-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .testimonials-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .testimonial-card {
+    background: white;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-card.featured {
+    background: var(--color-sage);
+    color: white;
+  }
+
+  .testimonial-quote {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: var(--space-lg);
+  }
+
+  .testimonial-card.featured .testimonial-quote {
+    color: white;
+  }
+
+  .testimonial-quote em {
+    font-style: normal;
+    color: var(--color-sage);
+  }
+
+  .testimonial-card.featured .testimonial-quote em {
+    color: var(--color-sage-light);
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--color-warm) 0%, var(--color-border) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .testimonial-card.featured .author-avatar {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .author-info strong {
+    display: block;
+  }
+
+  .author-info span {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .testimonial-card.featured .author-info span {
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* Pricing */
+  .pricing-section {
+    background: var(--color-cream);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .pricing-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .pricing-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+  }
+
+  .pricing-subtitle {
+    color: var(--color-text-muted);
+  }
+
+  .pricing-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--radius-xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  }
+
+  .pricing-main {
+    padding: var(--space-xl);
+    background: linear-gradient(135deg, var(--color-sage-light) 0%, white 100%);
+  }
+
+  .price {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+  }
+
+  .price-currency {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-top: 8px;
+  }
+
+  .price-amount {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    margin-top: auto;
+    margin-bottom: 8px;
+    margin-left: 4px;
+  }
+
+  .pricing-description {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .pricing-note {
+    display: block;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  .pricing-features {
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    justify-content: center;
+  }
+
+  .pricing-feature {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.95rem;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: var(--color-sage);
+    padding: var(--space-2xl) var(--space-xl);
+    text-align: center;
+  }
+
+  .cta-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    color: white;
+    margin-bottom: var(--space-sm);
+  }
+
+  .cta-subtitle {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: var(--space-lg);
+  }
+
+  .cta-form {
+    display: flex;
+    gap: var(--space-sm);
+    max-width: 480px;
+    margin: 0 auto var(--space-md);
+  }
+
+  .cta-input {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg);
+    border: none;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+  .cta-form .btn-primary {
+    background: var(--color-text);
+  }
+
+  .cta-form .btn-primary:hover {
+    background: #1a261b;
+  }
+
+  .cta-note {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--color-text);
+    color: white;
+    padding: var(--space-xl) var(--space-xl) var(--space-lg);
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .footer-brand .nav-logo {
+    color: var(--color-sage);
+  }
+
+  .footer-brand .nav-name {
+    color: white;
+  }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.6);
+    margin-top: var(--space-sm);
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .footer-column h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-column a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: var(--space-xs) 0;
+    transition: color 0.2s;
+  }
+
+  .footer-column a:hover {
+    color: white;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: var(--space-lg);
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.875rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      margin: 0 auto var(--space-lg);
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-trust {
+      justify-content: center;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .problem-container,
+    .privacy-container {
+      grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-card.feature-large {
+      grid-column: span 1;
+      grid-template-columns: 1fr;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-links {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .problem-stats {
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .footer-content {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-form {
+      flex-direction: column;
+    }
+  }
+</style>

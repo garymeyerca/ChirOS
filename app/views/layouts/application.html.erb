@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html class="h-full">
+  <head>
+    <title><%= content_for(:title) || "TherapyOS" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="TherapyOS">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <style>
+      :root {
+        --color-sage: #7A9E7E;
+        --color-sage-dark: #5C7D5F;
+        --color-sage-light: #E8F0E9;
+        --color-cream: #FAF8F5;
+        --color-warm: #F5EDE6;
+        --color-terracotta: #C4856A;
+        --color-terracotta-light: #F5E8E2;
+        --color-lavender: #9B8AA6;
+        --color-lavender-light: #F0EDF3;
+        --color-text: #2D3B2E;
+        --color-text-muted: #5C6B5D;
+        --color-text-light: #8A968B;
+        --color-border: #E5E0DB;
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--color-text);
+        background: var(--color-cream);
+        line-height: 1.6;
+      }
+
+      /* Override Tailwind defaults for our design */
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .app-sidebar {
+        width: 260px;
+        background: white;
+        border-right: 1px solid var(--color-border);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+      }
+
+      .app-main {
+        flex: 1;
+        margin-left: 260px;
+        min-height: 100vh;
+      }
+
+      .app-content {
+        padding: 2rem;
+        max-width: 1400px;
+      }
+
+      /* Sidebar Styles */
+      .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .sidebar-logo {
+        width: 36px;
+        height: 36px;
+        color: var(--color-sage);
+      }
+
+      .sidebar-name {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        padding: 1rem 0;
+        overflow-y: auto;
+      }
+
+      .nav-section {
+        padding: 0 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .nav-section-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.75rem;
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--color-text-muted);
+        font-weight: 500;
+        transition: all 0.15s;
+        margin-bottom: 2px;
+      }
+
+      .nav-item:hover {
+        background: var(--color-sage-light);
+        color: var(--color-text);
+      }
+
+      .nav-item.active {
+        background: var(--color-sage);
+        color: white;
+      }
+
+      .nav-item svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      .sidebar-footer {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, var(--color-sage-light) 0%, var(--color-sage) 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .user-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .user-email {
+        font-size: 0.875rem;
+        color: var(--color-text);
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .user-role {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+      }
+
+      .logout-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .logout-btn:hover {
+        background: var(--color-warm);
+        border-color: var(--color-terracotta);
+        color: var(--color-terracotta);
+      }
+
+      .logout-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Flash Messages */
+      .flash-message {
+        padding: 0.875rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .flash-notice {
+        background: var(--color-sage-light);
+        color: var(--color-sage-dark);
+        border: 1px solid var(--color-sage);
+      }
+
+      .flash-alert {
+        background: #FEF2F2;
+        color: #B91C1C;
+        border: 1px solid #FECACA;
+      }
+
+      /* Page Headers */
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .page-title {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--color-text);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: none;
+      }
+
+      .btn-primary {
+        background: var(--color-sage);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--color-sage-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--color-warm);
+        border-color: var(--color-text-light);
+      }
+
+      .btn-danger {
+        background: #DC2626;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #B91C1C;
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Cards */
+      .card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--color-border);
+        overflow: hidden;
+      }
+
+      .card-header {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      /* Tables */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .data-table th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--color-cream);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .data-table td {
+        padding: 1rem;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 0.875rem;
+      }
+
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .data-table tr:hover td {
+        background: var(--color-sage-light);
+      }
+
+      /* Status Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.625rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .badge-sage {
+        background: var(--color-sage-light);
+        color: var(--color-sage-dark);
+      }
+
+      .badge-terracotta {
+        background: var(--color-terracotta-light);
+        color: var(--color-terracotta);
+      }
+
+      .badge-lavender {
+        background: var(--color-lavender-light);
+        color: var(--color-lavender);
+      }
+
+      .badge-neutral {
+        background: var(--color-warm);
+        color: var(--color-text-muted);
+      }
+
+      /* Forms */
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 500;
+        color: var(--color-text);
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid var(--color-border);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        background: white;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--color-sage);
+        box-shadow: 0 0 0 3px var(--color-sage-light);
+      }
+
+      .form-hint {
+        font-size: 0.8125rem;
+        color: var(--color-text-muted);
+        margin-top: 0.375rem;
+      }
+
+      /* Links */
+      .link {
+        color: var(--color-sage-dark);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .link:hover {
+        color: var(--color-text);
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .app-sidebar {
+          transform: translateX(-100%);
+        }
+
+        .app-main {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <% if Current.user %>
+      <div class="app-container">
+        <aside class="app-sidebar">
+          <div class="sidebar-header">
+            <%= link_to dashboard_path, class: "sidebar-brand" do %>
+              <svg class="sidebar-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
+                <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
+              </svg>
+              <span class="sidebar-name">TherapyOS</span>
+            <% end %>
+          </div>
+
+          <nav class="sidebar-nav">
+            <div class="nav-section">
+              <div class="nav-section-title">Main</div>
+              <%= link_to dashboard_path, class: "nav-item #{request.path == '/dashboard' ? 'active' : ''}" do %>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Dashboard
+              <% end %>
+              <%= link_to appointments_path, class: "nav-item #{request.path.start_with?('/appointments') ? 'active' : ''}" do %>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                </svg>
+                Appointments
+              <% end %>
+              <%= link_to clients_path, class: "nav-item #{request.path.start_with?('/clients') ? 'active' : ''}" do %>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+                Clients
+              <% end %>
+            </div>
+
+            <div class="nav-section">
+              <div class="nav-section-title">Billing</div>
+              <%= link_to invoices_path, class: "nav-item #{request.path.start_with?('/invoices') ? 'active' : ''}" do %>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                </svg>
+                Invoices
+              <% end %>
+            </div>
+
+            <div class="nav-section">
+              <div class="nav-section-title">Settings</div>
+              <%= link_to service_types_path, class: "nav-item #{request.path.start_with?('/service_types') ? 'active' : ''}" do %>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Service Types
+              <% end %>
+            </div>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="user-menu">
+              <div class="user-avatar"><%= Current.user.email_address.first.upcase %></div>
+              <div class="user-info">
+                <div class="user-email"><%= Current.user.email_address %></div>
+                <div class="user-role"><%= Current.user.role_in(current_account)&.humanize || 'User' %></div>
+              </div>
+            </div>
+            <%= button_to session_path, method: :delete, class: "logout-btn" do %>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+              </svg>
+              Sign Out
+            <% end %>
+          </div>
+        </aside>
+
+        <main class="app-main">
+          <div class="app-content">
+            <% if notice.present? %>
+              <div class="flash-message flash-notice">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <%= notice %>
+              </div>
+            <% end %>
+
+            <% if alert.present? %>
+              <div class="flash-message flash-alert">
+                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <%= alert %>
+              </div>
+            <% end %>
+
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    <% else %>
+      <%= yield %>
+    <% end %>
+  </body>
+</html>

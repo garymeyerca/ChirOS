@@ -1,0 +1,113 @@
+<div class="space-y-6">
+  <div class="md:flex md:items-center md:justify-between">
+    <div class="min-w-0 flex-1">
+      <h1 class="text-2xl font-bold leading-7 text-gray-900">
+        Client: <%= @client.calendar_identifier %>
+      </h1>
+    </div>
+    <div class="mt-4 flex space-x-3 md:ml-4 md:mt-0">
+      <%= link_to edit_client_path(@client), class: "inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
+        Edit
+      <% end %>
+      <%= link_to new_appointment_path(client_id: @client.id), class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" do %>
+        New Appointment
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-base font-semibold leading-6 text-gray-900">Client Information</h3>
+    </div>
+    <div class="border-t border-gray-100">
+      <dl class="divide-y divide-gray-100">
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Full Name</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @client.full_name.presence || "—" %>
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Email</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @client.email.presence || "—" %>
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Phone</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <%= @client.phone_number.presence || "—" %>
+          </dd>
+        </div>
+        <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Status</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= @client.active? ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+              <%= @client.status.humanize %>
+            </span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+      <h3 class="text-base font-semibold leading-6 text-gray-900">Consents</h3>
+      <%= link_to "Add Consent", new_client_consent_path(@client), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
+    </div>
+    <div class="border-t border-gray-100">
+      <% if @consents.any? %>
+        <ul role="list" class="divide-y divide-gray-100">
+          <% @consents.each do |consent| %>
+            <li class="px-4 py-4 sm:px-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-900"><%= consent.consent_type.humanize %></p>
+                  <p class="text-xs text-gray-500">Granted: <%= consent.granted_at.strftime("%B %d, %Y") %></p>
+                </div>
+                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= consent.active? ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                  <%= consent.status.humanize %>
+                </span>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="px-4 py-4 sm:px-6 text-sm text-gray-500">No consents on file.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-base font-semibold leading-6 text-gray-900">Recent Appointments</h3>
+    </div>
+    <div class="border-t border-gray-100">
+      <% if @appointments.any? %>
+        <ul role="list" class="divide-y divide-gray-100">
+          <% @appointments.each do |appointment| %>
+            <li class="px-4 py-4 sm:px-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-900"><%= appointment.service_type.name %></p>
+                  <p class="text-xs text-gray-500"><%= appointment.starts_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= appointment_status_class(appointment.status) %>">
+                    <%= appointment.status.humanize %>
+                  </span>
+                  <%= link_to "View", appointment_path(appointment), class: "text-indigo-600 hover:text-indigo-900 text-sm" %>
+                </div>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="px-4 py-4 sm:px-6 text-sm text-gray-500">No appointments yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <%= link_to "Back to Clients", clients_path, class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
+</div>

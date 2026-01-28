@@ -1,0 +1,50 @@
+<div class="space-y-6">
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <h1 class="text-2xl font-bold leading-7 text-gray-900">Service Types</h1>
+      <p class="mt-2 text-sm text-gray-700">Configure the types of services your practice offers.</p>
+    </div>
+    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+      <%= link_to new_service_type_path, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" do %>
+        Add Service Type
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-md">
+    <ul role="list" class="divide-y divide-gray-200">
+      <% @service_types.each do |service_type| %>
+        <li>
+          <div class="px-4 py-4 flex items-center sm:px-6">
+            <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
+              <div>
+                <div class="flex text-sm">
+                  <p class="font-medium text-indigo-600 truncate"><%= service_type.name %></p>
+                  <p class="ml-1 flex-shrink-0 font-normal text-gray-500">
+                    (<%= service_type.category.humanize %>)
+                  </p>
+                </div>
+                <div class="mt-2 flex">
+                  <div class="flex items-center text-sm text-gray-500">
+                    <span><%= service_type.duration_minutes %> min</span>
+                    <span class="mx-2">|</span>
+                    <span><%= number_to_currency(service_type.default_rate_cents / 100.0) %></span>
+                    <% if service_type.available_for_self_booking %>
+                      <span class="mx-2">|</span>
+                      <span class="text-green-600">Self-booking enabled</span>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ml-5 flex-shrink-0 flex space-x-2">
+              <%= link_to edit_service_type_path(service_type), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" do %>
+                Edit
+              <% end %>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

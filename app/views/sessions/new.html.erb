@@ -1,0 +1,257 @@
+<% content_for :head do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-sage: #7A9E7E;
+      --color-sage-dark: #5C7D5F;
+      --color-sage-light: #E8F0E9;
+      --color-cream: #FAF8F5;
+      --color-warm: #F5EDE6;
+      --color-terracotta: #C4856A;
+      --color-text: #2D3B2E;
+      --color-text-muted: #5C6B5D;
+      --color-border: #E5E0DB;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, var(--color-sage-light) 0%, var(--color-cream) 50%, var(--color-warm) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .login-logo svg {
+      width: 48px;
+      height: 48px;
+      color: var(--color-sage);
+    }
+
+    .login-logo span {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--color-text);
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: var(--color-text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .alert-box {
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .alert-success {
+      background: var(--color-sage-light);
+      color: var(--color-sage-dark);
+      border: 1px solid var(--color-sage);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--color-cream);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-sage);
+      box-shadow: 0 0 0 3px var(--color-sage-light);
+    }
+
+    .form-input::placeholder {
+      color: var(--color-text-muted);
+      opacity: 0.6;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 1rem;
+      background: var(--color-sage);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .login-button:hover {
+      background: var(--color-sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .login-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .login-link {
+      color: var(--color-sage-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .login-link:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .back-home:hover {
+      color: var(--color-text);
+    }
+
+    .back-home svg {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+<% end %>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
+        <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
+      </svg>
+      <span>TherapyOS</span>
+    </div>
+
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-subtitle">Sign in to your practice dashboard</p>
+
+    <% if flash[:alert] %>
+      <div class="alert-box alert-error"><%= flash[:alert] %></div>
+    <% end %>
+
+    <% if flash[:notice] %>
+      <div class="alert-box alert-success"><%= flash[:notice] %></div>
+    <% end %>
+
+    <%= form_with url: session_url do |form| %>
+      <div class="form-group">
+        <%= form.label :email_address, "Email", class: "form-label" %>
+        <%= form.email_field :email_address,
+            required: true,
+            autofocus: true,
+            autocomplete: "username",
+            placeholder: "you@yourpractice.com",
+            value: params[:email_address],
+            class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password, "Password", class: "form-label" %>
+        <%= form.password_field :password,
+            required: true,
+            autocomplete: "current-password",
+            placeholder: "Enter your password",
+            maxlength: 72,
+            class: "form-input" %>
+      </div>
+
+      <%= form.submit "Sign In", class: "login-button" %>
+    <% end %>
+
+    <div class="login-footer">
+      <%= link_to "Forgot password?", new_password_path, class: "login-link" %>
+      <span class="login-link" style="color: var(--color-text-muted);">Need an account? <a href="/#signup" class="login-link">Start free trial</a></span>
+    </div>
+  </div>
+
+  <%= link_to root_path, class: "back-home" do %>
+    <svg viewBox="0 0 20 20" fill="none">
+      <path d="M16 10H4M4 10L9 5M4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Back to home
+  <% end %>
+</div>
