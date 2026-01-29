@@ -28,7 +28,7 @@
             <td><%= invoice.client.calendar_identifier %></td>
             <td><%= number_to_currency(invoice.total_cents / 100.0) %></td>
             <td>
-              <span class="badge <%= invoice_status_badge_class(invoice.status) %>">
+              <span class="badge <%= status_badge_class(invoice.status) %>">
                 <%= invoice.status.humanize %>
               </span>
             </td>

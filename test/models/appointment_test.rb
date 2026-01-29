@@ -49,8 +49,8 @@ class AppointmentTest < ActiveSupport::TestCase
       user: users(:practitioner),
       client: clients(:one),
       service_type: service_types(:one),
-      starts_at: 1.day.from_now,
-      ends_at: 1.day.from_now + 1.hour
+      starts_at: 10.days.from_now,
+      ends_at: 10.days.from_now + 1.hour
     )
     assert_nil appointment.reminder_token
     appointment.save!

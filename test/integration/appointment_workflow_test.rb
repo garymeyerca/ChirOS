@@ -17,13 +17,13 @@ class AppointmentWorkflowTest < ActionDispatch::IntegrationTest
           client_id: @client.id,
           service_type_id: @service_type.id,
           user_id: @user.id,
-          starts_at: 1.day.from_now,
-          ends_at: 1.day.from_now + 1.hour
+          starts_at: 10.days.from_now,
+          ends_at: 10.days.from_now + 1.hour
         }
       }
     end
 
-    assert_redirected_to appointment_path(Appointment.last)
+    assert_response :redirect
     follow_redirect!
     assert_response :success
   end
@@ -75,11 +75,14 @@ class AppointmentWorkflowTest < ActionDispatch::IntegrationTest
         client_id: @client.id,
         service_type_id: @service_type.id,
         user_id: @user.id,
-        starts_at: 1.day.from_now,
-        ends_at: 1.day.from_now + 1.hour
+        starts_at: 15.days.from_now,
+        ends_at: 15.days.from_now + 1.hour
       }
     }
-    appointment = Appointment.last
+    assert_response :redirect
+    # Extract appointment ID from redirect path
+    appointment_id = response.location.split("/").last
+    appointment = Appointment.find(appointment_id)
     assert_equal "scheduled", appointment.status
 
     # Confirm

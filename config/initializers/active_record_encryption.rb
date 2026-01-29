@@ -19,4 +19,9 @@ Rails.application.configure do
   config.active_record.encryption.primary_key = primary_key || "test_primary_key_32_characters!!"
   config.active_record.encryption.deterministic_key = deterministic_key || "test_deterministic_key_32_chars!"
   config.active_record.encryption.key_derivation_salt = key_derivation_salt || "test_key_derivation_salt_value!"
+
+  # In test environment, support reading unencrypted fixture data
+  if Rails.env.test?
+    config.active_record.encryption.support_unencrypted_data = true
+  end
 end

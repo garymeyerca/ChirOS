@@ -53,7 +53,7 @@
     <% if @appointment.clinical_note.nil? && @appointment.completed? %>
       <%= link_to "Write Note", new_appointment_clinical_note_path(@appointment), class: "btn btn-primary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem;" %>
     <% elsif @appointment.clinical_note %>
-      <%= link_to "View Note", appointment_clinical_note_path(@appointment, @appointment.clinical_note), class: "link" %>
+      <%= link_to "View Note", appointment_clinical_note_path(@appointment), class: "link" %>
     <% end %>
   </div>
   <div class="card-body">

@@ -8,6 +8,8 @@ class InvoiceTest < ActiveSupport::TestCase
   end
 
   test "generates invoice_number on create" do
+    Payment.where(invoice: Invoice.where(account: @account)).delete_all
+    Invoice.where(account: @account).delete_all
     invoice = Invoice.new(
       account: @account,
       client: @client,
@@ -21,6 +23,8 @@ class InvoiceTest < ActiveSupport::TestCase
   end
 
   test "invoice_number format includes year" do
+    Payment.where(invoice: Invoice.where(account: @account)).delete_all
+    Invoice.where(account: @account).delete_all
     invoice = Invoice.create!(
       account: @account,
       client: @client,
@@ -42,6 +46,8 @@ class InvoiceTest < ActiveSupport::TestCase
   end
 
   test "calculates total from subtotal and tax" do
+    Payment.where(invoice: Invoice.where(account: @account)).delete_all
+    Invoice.where(account: @account).delete_all
     invoice = Invoice.new(
       account: @account,
       client: @client,

@@ -11,15 +11,8 @@ class MultiTenantIsolationTest < ActionDispatch::IntegrationTest
   test "user cannot access appointments from another account" do
     sign_in(@user_one)
 
-    # Create appointment in account two
-    appointment = Appointment.create!(
-      account: @account_two,
-      user: @user_two,
-      client: clients(:client_account_two),
-      service_type: service_types(:type_account_two),
-      starts_at: 1.day.from_now,
-      ends_at: 1.day.from_now + 1.hour
-    )
+    # Use existing fixture appointment from account two
+    appointment = appointments(:appointment_account_two)
 
     get appointment_path(appointment)
     assert_response :not_found
@@ -57,10 +50,10 @@ class MultiTenantIsolationTest < ActionDispatch::IntegrationTest
     get clients_path
     assert_response :success
 
-    # Verify we see account one clients but not account two
-    @account_one.clients.each do |client|
-      assert_match client.calendar_identifier, response.body
-    end
+    # Verify we see account one client identifiers but not account two
+    assert_match "C-ABC123", response.body  # clients(:one)
+    assert_match "C-DEF456", response.body  # clients(:two)
+    assert_no_match "C-XYZ999", response.body  # client_account_two should not appear
   end
 
   private

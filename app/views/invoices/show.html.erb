@@ -13,7 +13,7 @@
 <div class="card" style="margin-bottom: 1.5rem;">
   <div class="card-header">
     <h3 class="card-title">Invoice Details</h3>
-    <span class="badge <%= invoice_status_badge_class(@invoice.status) %>">
+    <span class="badge <%= status_badge_class(@invoice.status) %>">
       <%= @invoice.status.humanize %>
     </span>
   </div>

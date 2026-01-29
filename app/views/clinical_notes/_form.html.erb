@@ -1,4 +1,4 @@
-<%= form_with model: [@appointment, clinical_note] do |form| %>
+<%= form_with model: clinical_note, url: appointment_clinical_note_path(@appointment) do |form| %>
   <%= render "shared/form_errors", record: clinical_note %>
 
   <div class="card" style="margin-bottom: 1.5rem; background: var(--color-lavender-light); border-color: var(--color-lavender);">
