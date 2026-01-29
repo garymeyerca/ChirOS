@@ -1,47 +1,51 @@
-<div class="space-y-6">
-  <div class="sm:flex sm:items-center">
-    <div class="sm:flex-auto">
-      <h1 class="text-2xl font-bold leading-7 text-gray-900">Clients</h1>
-    </div>
-    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-      <%= link_to new_client_path, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" do %>
-        Add Client
-      <% end %>
-    </div>
-  </div>
+<div class="page-header">
+  <h1 class="page-title">Clients</h1>
+  <%= link_to new_client_path, class: "btn btn-primary" do %>
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+    Add Client
+  <% end %>
+</div>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-    <table class="min-w-full divide-y divide-gray-300">
-      <thead class="bg-gray-50">
+<% if @clients.any? %>
+  <div class="card">
+    <table class="data-table">
+      <thead>
         <tr>
-          <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">ID</th>
-          <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Name</th>
-          <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-          <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-            <span class="sr-only">Actions</span>
-          </th>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-200 bg-white">
+      <tbody>
         <% @clients.each do |client| %>
           <tr>
-            <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-              <%= client.calendar_identifier %>
-            </td>
-            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-              <%= client.full_name.presence || "—" %>
-            </td>
-            <td class="whitespace-nowrap px-3 py-4 text-sm">
-              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= client.active? ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+            <td><strong><%= client.calendar_identifier %></strong></td>
+            <td><%= client.full_name.presence || "—" %></td>
+            <td>
+              <span class="badge <%= client.active? ? 'badge-sage' : 'badge-neutral' %>">
                 <%= client.status.humanize %>
               </span>
             </td>
-            <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-              <%= link_to "View", client_path(client), class: "text-indigo-600 hover:text-indigo-900" %>
+            <td style="text-align: right;">
+              <%= link_to "View", client_path(client), class: "btn btn-secondary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem;" %>
             </td>
           </tr>
         <% end %>
       </tbody>
     </table>
   </div>
-</div>
+<% else %>
+  <div class="card" style="text-align: center; padding: 3rem;">
+    <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="var(--color-text-light)" stroke-width="1" style="margin: 0 auto 1rem;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+    </svg>
+    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem;">No clients yet</h3>
+    <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Get started by adding your first client.</p>
+    <%= link_to new_client_path, class: "btn btn-primary" do %>
+      Add Client
+    <% end %>
+  </div>
+<% end %>

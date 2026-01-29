@@ -72,6 +72,10 @@ class Appointment < ApplicationRecord
     ((ends_at - starts_at) / 60).to_i
   end
 
+  def invoice_display_name
+    "#{calendar_title} - #{starts_at.strftime('%b %d, %Y')}"
+  end
+
   private
 
   def ends_after_starts

@@ -32,6 +32,11 @@ class ApplicationController < ActionController::Base
   end
   helper_method :current_account
 
+  def current_user
+    Current.user
+  end
+  helper_method :current_user
+
   def check_session_timeout
     return unless Current.session
 

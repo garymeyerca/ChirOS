@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Tell Tailwind where to find classes */
+@source "../../../app/views/**/*.erb";
+@source "../../../app/helpers/**/*.rb";
+@source "../../../app/javascript/**/*.js";

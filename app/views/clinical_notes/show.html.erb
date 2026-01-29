@@ -1,113 +1,109 @@
-<div class="space-y-6">
-  <div class="md:flex md:items-center md:justify-between">
-    <div class="min-w-0 flex-1">
-      <h1 class="text-2xl font-bold leading-7 text-gray-900">
-        Clinical Note
-      </h1>
-      <p class="mt-1 text-sm text-gray-500">
-        Appointment: <%= @appointment.starts_at.strftime("%B %d, %Y at %I:%M %p") %>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Clinical Note</h1>
+    <p style="color: var(--color-text-muted); margin-top: 0.25rem;">
+      Appointment: <%= @appointment.starts_at.strftime("%B %d, %Y at %I:%M %p") %>
+    </p>
+  </div>
+  <div style="display: flex; gap: 0.5rem;">
+    <% if @clinical_note.draft? %>
+      <%= link_to "Edit", edit_appointment_clinical_note_path(@appointment), class: "btn btn-secondary" %>
+      <%= button_to "Finalize", finalize_appointment_clinical_note_path(@appointment), method: :post, class: "btn btn-primary", data: { turbo_confirm: "Are you sure? Finalized notes cannot be edited." } %>
+    <% else %>
+      <%= link_to new_clinical_note_note_amendment_path(@clinical_note), class: "btn btn-primary" do %>
+        Add Amendment
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 1.5rem;">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Note Details</h3>
+      <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.25rem;">
+        Author: <%= @clinical_note.author.email_address %>
       </p>
     </div>
-    <div class="mt-4 flex space-x-3 md:ml-4 md:mt-0">
-      <% if @clinical_note.draft? %>
-        <%= link_to edit_appointment_clinical_note_path(@appointment), class: "inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
-          Edit
-        <% end %>
-        <%= button_to "Finalize", finalize_appointment_clinical_note_path(@appointment), method: :post, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700", data: { turbo_confirm: "Are you sure? Finalized notes cannot be edited." } %>
-      <% else %>
-        <%= link_to new_clinical_note_note_amendment_path(@clinical_note), class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" do %>
-          Add Amendment
-        <% end %>
-      <% end %>
-    </div>
+    <span class="badge <%= @clinical_note.finalized? ? 'badge-sage' : 'badge-lavender' %>">
+      <%= @clinical_note.status.humanize %>
+    </span>
   </div>
+  <div class="card-body">
+    <div style="margin-bottom: 1.5rem;">
+      <dt style="font-weight: 500; color: var(--color-text); margin-bottom: 0.5rem;">Session Notes</dt>
+      <dd style="color: var(--color-text-muted); white-space: pre-wrap; line-height: 1.6;">
+        <%= @clinical_note.content %>
+      </dd>
+    </div>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-    <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
-      <div>
-        <h3 class="text-base font-semibold leading-6 text-gray-900">Note Details</h3>
-        <p class="mt-1 max-w-2xl text-sm text-gray-500">
-          Author: <%= @clinical_note.author.email_address %>
-        </p>
+    <% if @clinical_note.diagnosis_codes.present? %>
+      <div style="margin-bottom: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+        <dt style="font-weight: 500; color: var(--color-text); margin-bottom: 0.5rem;">Diagnosis Codes</dt>
+        <dd style="color: var(--color-text-muted);">
+          <%= @clinical_note.diagnosis_codes %>
+        </dd>
       </div>
-      <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= @clinical_note.finalized? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
-        <%= @clinical_note.status.humanize %>
-      </span>
-    </div>
-    <div class="border-t border-gray-100">
-      <dl class="divide-y divide-gray-100">
-        <div class="px-4 py-6 sm:px-6">
-          <dt class="text-sm font-medium text-gray-900 mb-2">Session Notes</dt>
-          <dd class="mt-1 text-sm leading-6 text-gray-700 whitespace-pre-wrap">
-            <%= @clinical_note.content %>
-          </dd>
-        </div>
-        <% if @clinical_note.diagnosis_codes.present? %>
-          <div class="px-4 py-6 sm:px-6">
-            <dt class="text-sm font-medium text-gray-900 mb-2">Diagnosis Codes</dt>
-            <dd class="mt-1 text-sm leading-6 text-gray-700">
-              <%= @clinical_note.diagnosis_codes %>
-            </dd>
-          </div>
-        <% end %>
-        <% if @clinical_note.treatment_plan.present? %>
-          <div class="px-4 py-6 sm:px-6">
-            <dt class="text-sm font-medium text-gray-900 mb-2">Treatment Plan</dt>
-            <dd class="mt-1 text-sm leading-6 text-gray-700 whitespace-pre-wrap">
-              <%= @clinical_note.treatment_plan %>
-            </dd>
-          </div>
-        <% end %>
-        <% if @clinical_note.risk_assessment.present? %>
-          <div class="px-4 py-6 sm:px-6">
-            <dt class="text-sm font-medium text-gray-900 mb-2">Risk Assessment</dt>
-            <dd class="mt-1 text-sm leading-6 text-gray-700 whitespace-pre-wrap">
-              <%= @clinical_note.risk_assessment %>
-            </dd>
-          </div>
-        <% end %>
-        <% if @clinical_note.finalized? %>
-          <div class="px-4 py-6 sm:px-6 bg-gray-50">
-            <dt class="text-sm font-medium text-gray-900">Finalized</dt>
-            <dd class="mt-1 text-sm leading-6 text-gray-700">
-              <%= @clinical_note.finalized_at.strftime("%B %d, %Y at %I:%M %p") %>
-              <span class="text-xs text-gray-500 ml-2">Hash: <%= @clinical_note.content_hash&.first(12) %>...</span>
-            </dd>
-          </div>
-        <% end %>
-      </dl>
-    </div>
+    <% end %>
+
+    <% if @clinical_note.treatment_plan.present? %>
+      <div style="margin-bottom: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+        <dt style="font-weight: 500; color: var(--color-text); margin-bottom: 0.5rem;">Treatment Plan</dt>
+        <dd style="color: var(--color-text-muted); white-space: pre-wrap;">
+          <%= @clinical_note.treatment_plan %>
+        </dd>
+      </div>
+    <% end %>
+
+    <% if @clinical_note.risk_assessment.present? %>
+      <div style="margin-bottom: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+        <dt style="font-weight: 500; color: var(--color-text); margin-bottom: 0.5rem;">Risk Assessment</dt>
+        <dd style="color: var(--color-text-muted); white-space: pre-wrap;">
+          <%= @clinical_note.risk_assessment %>
+        </dd>
+      </div>
+    <% end %>
+
+    <% if @clinical_note.finalized? %>
+      <div style="padding-top: 1rem; border-top: 1px solid var(--color-border); background: var(--color-sage-light); margin: 0 -1.5rem -1.5rem -1.5rem; padding: 1rem 1.5rem; border-radius: 0 0 16px 16px;">
+        <dt style="font-weight: 500; color: var(--color-sage-dark); margin-bottom: 0.25rem;">Finalized</dt>
+        <dd style="color: var(--color-text-muted); font-size: 0.875rem;">
+          <%= @clinical_note.finalized_at.strftime("%B %d, %Y at %I:%M %p") %>
+          <span style="color: var(--color-text-light); margin-left: 0.5rem;">Hash: <%= @clinical_note.content_hash&.first(12) %>...</span>
+        </dd>
+      </div>
+    <% end %>
   </div>
-
-  <% if @clinical_note.amendments.any? %>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-      <div class="px-4 py-5 sm:px-6">
-        <h3 class="text-base font-semibold leading-6 text-gray-900">Amendments</h3>
-      </div>
-      <div class="border-t border-gray-100">
-        <ul role="list" class="divide-y divide-gray-100">
-          <% @clinical_note.amendments.order(created_at: :desc).each do |amendment| %>
-            <li class="px-4 py-6 sm:px-6">
-              <div class="flex justify-between items-start mb-2">
-                <span class="text-sm font-medium text-gray-900">
-                  Amendment by <%= amendment.author.email_address %>
-                </span>
-                <span class="text-xs text-gray-500">
-                  <%= amendment.created_at.strftime("%B %d, %Y at %I:%M %p") %>
-                </span>
-              </div>
-              <p class="text-sm text-gray-600 mb-2">
-                <strong>Reason:</strong> <%= amendment.reason_for_amendment %>
-              </p>
-              <p class="text-sm text-gray-700 whitespace-pre-wrap">
-                <%= amendment.content %>
-              </p>
-            </li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-  <% end %>
-
-  <%= link_to "Back to Appointment", appointment_path(@appointment), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
 </div>
+
+<% if @clinical_note.amendments.any? %>
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header">
+      <h3 class="card-title">Amendments</h3>
+    </div>
+    <div class="card-body" style="padding: 0;">
+      <ul style="list-style: none;">
+        <% @clinical_note.amendments.order(created_at: :desc).each do |amendment| %>
+          <li style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+              <span style="font-weight: 500; color: var(--color-text);">
+                Amendment by <%= amendment.author.email_address %>
+              </span>
+              <span style="font-size: 0.75rem; color: var(--color-text-muted);">
+                <%= amendment.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+              </span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--color-lavender); margin-bottom: 0.5rem;">
+              <strong>Reason:</strong> <%= amendment.reason_for_amendment %>
+            </p>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); white-space: pre-wrap;">
+              <%= amendment.content %>
+            </p>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
+<%= link_to "Back to Appointment", appointment_path(@appointment), class: "link" %>

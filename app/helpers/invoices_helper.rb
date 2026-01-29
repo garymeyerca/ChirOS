@@ -13,4 +13,19 @@ module InvoicesHelper
       "bg-gray-100 text-gray-800"
     end
   end
+
+  def invoice_status_badge_class(status)
+    case status.to_s
+    when "draft"
+      "badge-neutral"
+    when "open"
+      "badge-lavender"
+    when "paid"
+      "badge-sage"
+    when "void"
+      "badge-terracotta"
+    else
+      "badge-neutral"
+    end
+  end
 end

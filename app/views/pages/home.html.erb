@@ -21,7 +21,7 @@
         <a href="#pricing" class="nav-link">Pricing</a>
         <a href="#testimonials" class="nav-link">Testimonials</a>
         <%= link_to "Sign In", new_session_path, class: "nav-link" %>
-        <a href="#signup" class="nav-cta">Start Free Trial</a>
+        <%= link_to "Start Free Trial", new_registration_path, class: "nav-cta" %>
       </div>
     </nav>
 
@@ -39,12 +39,12 @@
           Practice management designed for therapists who'd rather be present with clients than buried in paperwork. Scheduling, notes, and billing that simply works.
         </p>
         <div class="hero-actions">
-          <a href="#signup" class="btn-primary">
+          <%= link_to new_registration_path, class: "btn-primary" do %>
             Start Your Free Trial
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-          </a>
+          <% end %>
           <a href="#demo" class="btn-secondary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
@@ -351,12 +351,12 @@
           <span class="price-period">/month</span>
         </div>
         <p class="pricing-description">Everything you need to run your practice with confidence.</p>
-        <a href="#signup" class="btn-primary full-width">
+        <%= link_to new_registration_path, class: "btn-primary full-width" do %>
           Start 14-Day Free Trial
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        <% end %>
         <span class="pricing-note">No credit card required</span>
       </div>
       <div class="pricing-features">
@@ -411,10 +411,14 @@
     <div class="cta-content">
       <h2 class="cta-title">Ready to reclaim your time?</h2>
       <p class="cta-subtitle">Join thousands of therapists who've simplified their practice.</p>
-      <form class="cta-form" action="#" method="post">
-        <input type="email" placeholder="Enter your email" class="cta-input" required>
-        <button type="submit" class="btn-primary">Get Started Free</button>
-      </form>
+      <div class="cta-actions">
+        <%= link_to new_registration_path, class: "btn-primary cta-btn" do %>
+          Start Your Free Trial
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        <% end %>
+      </div>
       <p class="cta-note">14-day free trial. No credit card required. Cancel anytime.</p>
     </div>
   </section>
@@ -1413,28 +1417,21 @@
     margin-bottom: var(--space-lg);
   }
 
-  .cta-form {
-    display: flex;
-    gap: var(--space-sm);
-    max-width: 480px;
-    margin: 0 auto var(--space-md);
+  .cta-actions {
+    margin-bottom: var(--space-md);
   }
 
-  .cta-input {
-    flex: 1;
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-lg);
-    border: none;
-    font-size: 1rem;
-    font-family: inherit;
+  .cta-btn {
+    background: white;
+    color: var(--color-sage-dark);
+    padding: var(--space-sm) var(--space-xl);
+    font-size: 1.1rem;
   }
 
-  .cta-form .btn-primary {
-    background: var(--color-text);
-  }
-
-  .cta-form .btn-primary:hover {
-    background: #1a261b;
+  .cta-btn:hover {
+    background: var(--color-cream);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   }
 
   .cta-note {

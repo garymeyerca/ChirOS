@@ -3,6 +3,8 @@ class User < ApplicationRecord
   LOCKOUT_DURATION = 30.minutes
 
   has_secure_password
+  validates :password, length: { minimum: 8 }, if: -> { password.present? }
+
   has_many :sessions, dependent: :destroy
   has_many :memberships, dependent: :destroy
   has_many :accounts, through: :memberships

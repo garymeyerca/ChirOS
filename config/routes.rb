@@ -7,6 +7,7 @@ Rails.application.routes.draw do
 
   # Authentication
   resource :session
+  resource :registration, only: [:new, :create]
   resources :passwords, param: :token
 
   # Scheduling

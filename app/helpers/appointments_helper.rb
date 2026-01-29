@@ -17,4 +17,21 @@ module AppointmentsHelper
       "bg-gray-100 text-gray-800"
     end
   end
+
+  def status_badge_class(status)
+    case status.to_s
+    when "scheduled"
+      "badge-lavender"
+    when "confirmed"
+      "badge-sage"
+    when "in_progress"
+      "badge-terracotta"
+    when "completed"
+      "badge-neutral"
+    when "cancelled", "no_show"
+      "badge-terracotta"
+    else
+      "badge-neutral"
+    end
+  end
 end

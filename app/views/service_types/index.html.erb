@@ -1,50 +1,50 @@
-<div class="space-y-6">
-  <div class="sm:flex sm:items-center">
-    <div class="sm:flex-auto">
-      <h1 class="text-2xl font-bold leading-7 text-gray-900">Service Types</h1>
-      <p class="mt-2 text-sm text-gray-700">Configure the types of services your practice offers.</p>
-    </div>
-    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-      <%= link_to new_service_type_path, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700" do %>
-        Add Service Type
-      <% end %>
-    </div>
-  </div>
+<div class="page-header">
+  <h1 class="page-title">Service Types</h1>
+  <%= link_to new_service_type_path, class: "btn btn-primary" do %>
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+    Add Service Type
+  <% end %>
+</div>
 
-  <div class="bg-white shadow overflow-hidden sm:rounded-md">
-    <ul role="list" class="divide-y divide-gray-200">
+<p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Configure the types of services your practice offers.</p>
+
+<% if @service_types.any? %>
+  <div class="card">
+    <ul style="list-style: none;">
       <% @service_types.each do |service_type| %>
-        <li>
-          <div class="px-4 py-4 flex items-center sm:px-6">
-            <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
-              <div>
-                <div class="flex text-sm">
-                  <p class="font-medium text-indigo-600 truncate"><%= service_type.name %></p>
-                  <p class="ml-1 flex-shrink-0 font-normal text-gray-500">
-                    (<%= service_type.category.humanize %>)
-                  </p>
-                </div>
-                <div class="mt-2 flex">
-                  <div class="flex items-center text-sm text-gray-500">
-                    <span><%= service_type.duration_minutes %> min</span>
-                    <span class="mx-2">|</span>
-                    <span><%= number_to_currency(service_type.default_rate_cents / 100.0) %></span>
-                    <% if service_type.available_for_self_booking %>
-                      <span class="mx-2">|</span>
-                      <span class="text-green-600">Self-booking enabled</span>
-                    <% end %>
-                  </div>
-                </div>
-              </div>
+        <li style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-weight: 600; color: var(--color-sage-dark);"><%= service_type.name %></span>
+              <span class="badge badge-neutral"><%= service_type.category.humanize %></span>
             </div>
-            <div class="ml-5 flex-shrink-0 flex space-x-2">
-              <%= link_to edit_service_type_path(service_type), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" do %>
-                Edit
+            <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem; font-size: 0.875rem; color: var(--color-text-muted);">
+              <span><%= service_type.duration_minutes %> min</span>
+              <span style="color: var(--color-border);">|</span>
+              <span><%= number_to_currency(service_type.default_rate_cents / 100.0) %></span>
+              <% if service_type.available_for_self_booking %>
+                <span style="color: var(--color-border);">|</span>
+                <span style="color: var(--color-sage);">Self-booking enabled</span>
               <% end %>
             </div>
           </div>
+          <%= link_to "Edit", edit_service_type_path(service_type), class: "link" %>
         </li>
       <% end %>
     </ul>
   </div>
-</div>
+<% else %>
+  <div class="card" style="text-align: center; padding: 3rem;">
+    <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="var(--color-text-light)" stroke-width="1" style="margin: 0 auto 1rem;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem;">No service types yet</h3>
+    <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Define the services you offer to your clients.</p>
+    <%= link_to new_service_type_path, class: "btn btn-primary" do %>
+      Add Service Type
+    <% end %>
+  </div>
+<% end %>
