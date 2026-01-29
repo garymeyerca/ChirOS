@@ -27,6 +27,28 @@ class Rack::Attack
     end
   end
 
+  # Limit public booking requests by token
+  throttle("bookings/token", limit: 30, period: 1.minute) do |req|
+    if req.path.match?(%r{^/book/})
+      # Extract token from path
+      req.path.split("/")[2]
+    end
+  end
+
+  # Limit public payment requests (stricter)
+  throttle("payments/token", limit: 10, period: 1.minute) do |req|
+    if req.path.match?(%r{^/pay/}) && req.post?
+      req.path.split("/")[2]
+    end
+  end
+
+  # Limit booking confirmations by IP
+  throttle("bookings/ip", limit: 20, period: 1.minute) do |req|
+    if req.path.match?(%r{^/book/}) && req.post?
+      req.ip
+    end
+  end
+
   # Block suspicious requests
   blocklist("block/bad_paths") do |req|
     Rack::Attack::Fail2Ban.filter("pentest-#{req.ip}", maxretry: 3, findtime: 10.minutes, bantime: 1.hour) do

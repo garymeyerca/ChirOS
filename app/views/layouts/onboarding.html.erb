@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <title><%= content_for(:title) || "Set Up Your Practice - TherapyOS" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="TherapyOS">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <style>
+      :root {
+        --color-sage: #7A9E7E;
+        --color-sage-dark: #5C7D5F;
+        --color-sage-light: #E8F0E9;
+        --color-cream: #FAF8F5;
+        --color-warm: #F5EDE6;
+        --color-terracotta: #C4856A;
+        --color-terracotta-light: #F5E8E2;
+        --color-lavender: #9B8AA6;
+        --color-lavender-light: #F0EDF3;
+        --color-text: #2D3B2E;
+        --color-text-muted: #5C6B5D;
+        --color-text-light: #8A968B;
+        --color-border: #E5E0DB;
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--color-text);
+        background: linear-gradient(180deg, var(--color-cream) 0%, white 100%);
+        line-height: 1.6;
+      }
+
+      .onboarding-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .onboarding-header {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--color-border);
+        background: white;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        color: var(--color-sage);
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-text);
+      }
+
+      .progress-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .progress-bar {
+        width: 200px;
+        height: 8px;
+        background: var(--color-border);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--color-sage);
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+        font-weight: 500;
+      }
+
+      .onboarding-main {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 3rem 2rem;
+      }
+
+      .onboarding-content {
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .step-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .step-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 1.5rem;
+        background: var(--color-sage-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-sage);
+      }
+
+      .step-icon svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .step-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--color-text);
+        margin-bottom: 0.75rem;
+      }
+
+      .step-description {
+        font-size: 1.125rem;
+        color: var(--color-text-muted);
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .step-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--color-border);
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        color: var(--color-text);
+        margin-bottom: 0.5rem;
+        font-size: 0.9375rem;
+      }
+
+      .form-input,
+      .form-select {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 1.5px solid var(--color-border);
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: white;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .form-input:focus,
+      .form-select:focus {
+        outline: none;
+        border-color: var(--color-sage);
+        box-shadow: 0 0 0 3px var(--color-sage-light);
+      }
+
+      .form-hint {
+        font-size: 0.8125rem;
+        color: var(--color-text-muted);
+        margin-top: 0.5rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .step-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: none;
+      }
+
+      .btn-primary {
+        background: var(--color-sage);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--color-sage-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--color-text-muted);
+        border: 1px solid var(--color-border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--color-warm);
+        color: var(--color-text);
+      }
+
+      .btn-link {
+        background: transparent;
+        color: var(--color-text-muted);
+        padding: 0.5rem;
+        border: none;
+      }
+
+      .btn-link:hover {
+        color: var(--color-text);
+        text-decoration: underline;
+      }
+
+      .btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .flash-message {
+        padding: 0.875rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .flash-notice {
+        background: var(--color-sage-light);
+        color: var(--color-sage-dark);
+        border: 1px solid var(--color-sage);
+      }
+
+      .flash-alert {
+        background: #FEF2F2;
+        color: #B91C1C;
+        border: 1px solid #FECACA;
+      }
+
+      .welcome-illustration {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .welcome-illustration svg {
+        width: 200px;
+        height: 200px;
+      }
+
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .feature-item:last-child {
+        border-bottom: none;
+      }
+
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--color-sage-light);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-sage);
+        flex-shrink: 0;
+      }
+
+      .feature-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .feature-content h4 {
+        font-weight: 600;
+        color: var(--color-text);
+        margin-bottom: 0.25rem;
+      }
+
+      .feature-content p {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+      }
+
+      .complete-celebration {
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .complete-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        background: var(--color-sage);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .complete-icon svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      @media (max-width: 640px) {
+        .onboarding-header {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1rem;
+        }
+
+        .progress-bar {
+          width: 150px;
+        }
+
+        .onboarding-main {
+          padding: 1.5rem 1rem;
+        }
+
+        .step-header {
+          margin-bottom: 1.5rem;
+        }
+
+        .step-icon {
+          width: 56px;
+          height: 56px;
+          margin-bottom: 1rem;
+        }
+
+        .step-icon svg {
+          width: 28px;
+          height: 28px;
+        }
+
+        .step-title {
+          font-size: 1.5rem;
+        }
+
+        .step-description {
+          font-size: 1rem;
+        }
+
+        .step-card {
+          padding: 1.25rem;
+          border-radius: 12px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .step-actions {
+          flex-direction: column;
+        }
+
+        .step-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .data-table {
+          font-size: 0.875rem;
+        }
+
+        .data-table th,
+        .data-table td {
+          padding: 0.5rem 0.75rem;
+        }
+
+        .feature-item {
+          gap: 0.75rem;
+        }
+
+        .feature-icon {
+          width: 36px;
+          height: 36px;
+        }
+
+        .feature-icon svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .brand-name {
+          display: none;
+        }
+
+        .progress-bar {
+          width: 120px;
+        }
+
+        .progress-text {
+          font-size: 0.75rem;
+        }
+
+        .step-title {
+          font-size: 1.375rem;
+        }
+
+        .step-card {
+          padding: 1rem;
+        }
+
+        .btn {
+          padding: 0.75rem 1rem;
+          font-size: 0.9375rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-controller="onboarding-wizard">
+    <div class="onboarding-container">
+      <header class="onboarding-header">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
+            <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">TherapyOS</span>
+        </div>
+
+        <% if defined?(@progress) %>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: <%= @progress %>%"></div>
+            </div>
+            <span class="progress-text">Step <%= @current_step_index + 1 %> of <%= @total_steps %></span>
+          </div>
+        <% end %>
+      </header>
+
+      <main class="onboarding-main">
+        <div class="onboarding-content">
+          <% if notice.present? %>
+            <div class="flash-message flash-notice">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <%= notice %>
+            </div>
+          <% end %>
+
+          <% if alert.present? %>
+            <div class="flash-message flash-alert">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              <%= alert %>
+            </div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

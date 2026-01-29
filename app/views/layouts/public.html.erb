@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "#{@account&.display_name_for_emails || 'TherapyOS'}" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <% if content_for?(:stripe) %>
+      <script src="https://js.stripe.com/v3/"></script>
+    <% end %>
+
+    <style>
+      :root {
+        --color-sage: #7A9E7E;
+        --color-sage-dark: #5C7D5F;
+        --color-sage-light: #E8F0E9;
+        --color-cream: #FAF8F5;
+        --color-warm: #F5EDE6;
+        --color-terracotta: #C4856A;
+        --color-terracotta-light: #F5E8E2;
+        --color-lavender: #9B8AA6;
+        --color-text: #2D3B2E;
+        --color-text-muted: #5C6B5D;
+        --color-text-light: #8A968B;
+        --color-border: #E5E0DB;
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--color-text);
+        background: linear-gradient(180deg, var(--color-cream) 0%, white 100%);
+        line-height: 1.6;
+      }
+
+      .public-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .public-header {
+        padding: 1.5rem 2rem;
+        text-align: center;
+        border-bottom: 1px solid var(--color-border);
+        background: white;
+      }
+
+      .practice-name {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--color-text);
+      }
+
+      .public-main {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .public-content {
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .page-title {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--color-text);
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-description {
+        text-align: center;
+        color: var(--color-text-muted);
+        margin-bottom: 2rem;
+      }
+
+      .public-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--color-border);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-list {
+        list-style: none;
+      }
+
+      .service-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 0.75rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: 1.5px solid var(--color-border);
+      }
+
+      .service-item:hover {
+        border-color: var(--color-sage);
+        background: var(--color-sage-light);
+      }
+
+      .service-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .service-info h4 {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .service-info p {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+      }
+
+      .service-price {
+        font-weight: 600;
+        color: var(--color-sage-dark);
+      }
+
+      .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.5rem;
+      }
+
+      .slot-btn {
+        padding: 0.75rem;
+        border: 1.5px solid var(--color-border);
+        border-radius: 8px;
+        background: white;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .slot-btn:hover {
+        border-color: var(--color-sage);
+        background: var(--color-sage-light);
+      }
+
+      .slot-btn.selected {
+        border-color: var(--color-sage);
+        background: var(--color-sage);
+        color: white;
+      }
+
+      .date-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .date-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 500;
+      }
+
+      .nav-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: white;
+        font-family: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--color-text);
+      }
+
+      .nav-btn:hover {
+        background: var(--color-warm);
+      }
+
+      .day-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .day-label {
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--color-text);
+      }
+
+      .no-slots {
+        text-align: center;
+        padding: 2rem;
+        color: var(--color-text-muted);
+      }
+
+      .confirmation-box {
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .confirmation-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 1.5rem;
+        background: var(--color-sage);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .confirmation-icon svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .detail-list {
+        text-align: left;
+        background: var(--color-cream);
+        border-radius: 10px;
+        padding: 1rem 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .detail-item:last-child {
+        border-bottom: none;
+      }
+
+      .detail-label {
+        color: var(--color-text-muted);
+      }
+
+      .detail-value {
+        font-weight: 600;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: none;
+        width: 100%;
+      }
+
+      .btn-primary {
+        background: var(--color-sage);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--color-sage-dark);
+      }
+
+      .btn-primary:disabled {
+        background: var(--color-border);
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--color-text-muted);
+        border: 1px solid var(--color-border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--color-warm);
+      }
+
+      .flash-message {
+        padding: 0.875rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .flash-notice {
+        background: var(--color-sage-light);
+        color: var(--color-sage-dark);
+        border: 1px solid var(--color-sage);
+      }
+
+      .flash-alert {
+        background: #FEF2F2;
+        color: #B91C1C;
+        border: 1px solid #FECACA;
+      }
+
+      .public-footer {
+        text-align: center;
+        padding: 1.5rem;
+        color: var(--color-text-light);
+        font-size: 0.875rem;
+      }
+
+      .public-footer a {
+        color: var(--color-text-muted);
+        text-decoration: none;
+      }
+
+      .public-footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Stripe Elements styling */
+      #payment-element {
+        margin-bottom: 1.5rem;
+      }
+
+      #payment-message {
+        color: #B91C1C;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+      }
+
+      .pending-badge {
+        display: inline-block;
+        background: var(--color-terracotta-light);
+        color: var(--color-terracotta);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+      }
+
+      @media (max-width: 640px) {
+        .public-header {
+          padding: 1rem;
+        }
+
+        .practice-name {
+          font-size: 1.25rem;
+        }
+
+        .public-main {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.5rem;
+        }
+
+        .page-description {
+          font-size: 0.9375rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .public-card {
+          padding: 1rem;
+          border-radius: 12px;
+        }
+
+        .slot-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .slot-btn {
+          padding: 0.625rem 0.5rem;
+          font-size: 0.8125rem;
+        }
+
+        .service-item {
+          padding: 0.875rem;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+
+        .service-price {
+          font-size: 0.875rem;
+        }
+
+        .date-nav {
+          gap: 0.5rem;
+        }
+
+        .date-title {
+          font-size: 1.125rem;
+        }
+
+        .nav-btn {
+          padding: 0.375rem 0.75rem;
+          font-size: 0.8125rem;
+        }
+
+        .detail-list {
+          padding: 0.875rem 1rem;
+        }
+
+        .detail-item {
+          flex-direction: column;
+          gap: 0.25rem;
+          padding: 0.625rem 0;
+        }
+
+        .confirmation-box {
+          padding: 1.5rem 1rem;
+        }
+
+        .confirmation-icon {
+          width: 56px;
+          height: 56px;
+          margin-bottom: 1rem;
+        }
+
+        .confirmation-icon svg {
+          width: 28px;
+          height: 28px;
+        }
+
+        .btn {
+          padding: 0.75rem 1.25rem;
+          font-size: 0.9375rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .slot-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .public-footer {
+          padding: 1rem;
+          font-size: 0.8125rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="public-container">
+      <header class="public-header">
+        <div class="practice-name"><%= @account&.display_name_for_emails || "TherapyOS" %></div>
+      </header>
+
+      <main class="public-main">
+        <div class="public-content">
+          <% if notice.present? %>
+            <div class="flash-message flash-notice"><%= notice %></div>
+          <% end %>
+
+          <% if alert.present? %>
+            <div class="flash-message flash-alert"><%= alert %></div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </main>
+
+      <footer class="public-footer">
+        Powered by <a href="https://therapyos.app">TherapyOS</a>
+      </footer>
+    </div>
+  </body>
+</html>

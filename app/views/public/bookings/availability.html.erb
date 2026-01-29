@@ -1,0 +1,57 @@
+<h1 class="page-title">Select a Time</h1>
+<p class="page-description"><%= @service_type.name %> &bull; <%= @service_type.duration_minutes %> minutes</p>
+
+<div class="public-card">
+  <div class="date-nav">
+    <% prev_week = @start_date - 1.week %>
+    <% next_week = @start_date + 1.week %>
+
+    <% if prev_week >= Date.current %>
+      <%= link_to public_booking_availability_path(token: @token, service_type_id: @service_type.id, date: prev_week), class: "nav-btn" do %>
+        &larr; Previous
+      <% end %>
+    <% else %>
+      <span></span>
+    <% end %>
+
+    <span class="date-title"><%= @start_date.strftime("%b %d") %> - <%= @end_date.strftime("%b %d, %Y") %></span>
+
+    <% if next_week <= @account.maximum_booking_time.to_date %>
+      <%= link_to public_booking_availability_path(token: @token, service_type_id: @service_type.id, date: next_week), class: "nav-btn" do %>
+        Next &rarr;
+      <% end %>
+    <% else %>
+      <span></span>
+    <% end %>
+  </div>
+
+  <% if @slots_by_date.any? %>
+    <% @slots_by_date.each do |date, slots| %>
+      <div class="day-group">
+        <div class="day-label"><%= date.strftime("%A, %B %d") %></div>
+        <div class="slot-grid" data-controller="slot-selection">
+          <% slots.each do |slot| %>
+            <%= link_to public_booking_confirm_path(
+                  token: @token,
+                  service_type_id: @service_type.id,
+                  starts_at: slot[:starts_at].iso8601
+                ),
+                class: "slot-btn",
+                data: { slot_selection_target: "slot" } do %>
+              <%= slot[:starts_at].in_time_zone(@account.timezone).strftime("%l:%M %p").strip %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="no-slots">
+      <p>No available times this week.</p>
+      <p style="margin-top: 0.5rem;">Try selecting a different week or contact us directly.</p>
+    </div>
+  <% end %>
+</div>
+
+<div style="text-align: center; margin-top: 1rem;">
+  <%= link_to "Back to services", public_booking_path(token: @token), class: "btn btn-secondary", style: "width: auto; display: inline-flex;" %>
+</div>

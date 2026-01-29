@@ -1,5 +1,5 @@
 class AppointmentsController < ApplicationController
-  before_action :set_appointment, only: [:show, :edit, :update, :destroy, :confirm, :start, :complete, :cancel]
+  before_action :set_appointment, only: [:show, :edit, :update, :destroy, :confirm, :start, :complete, :cancel, :approve, :reject]
 
   def index
     @appointments = current_account.appointments
@@ -8,6 +8,14 @@ class AppointmentsController < ApplicationController
     authorize Appointment
 
     @appointments = filter_appointments(@appointments)
+  end
+
+  def pending_approval
+    @appointments = current_account.appointments
+                      .pending_approval
+                      .includes(:client, :service_type, :user)
+                      .order(:starts_at)
+    authorize Appointment
   end
 
   def show
@@ -77,6 +85,24 @@ class AppointmentsController < ApplicationController
     @appointment.update(cancellation_reason: params[:cancellation_reason])
     @appointment.cancel!
     redirect_to appointments_path, notice: "Appointment cancelled."
+  end
+
+  def approve
+    authorize @appointment
+    @appointment.approve!(Current.user)
+
+    # Send confirmation to client
+    if @appointment.client.has_email?
+      AppointmentMailer.booking_confirmed(@appointment).deliver_later
+    end
+
+    redirect_to @appointment, notice: "Appointment approved."
+  end
+
+  def reject
+    authorize @appointment
+    @appointment.reject!
+    redirect_to pending_approval_appointments_path, notice: "Appointment request rejected."
   end
 
   private

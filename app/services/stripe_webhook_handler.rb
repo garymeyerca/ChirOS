@@ -2,6 +2,7 @@ class StripeWebhookHandler
   HANDLED_EVENTS = %w[
     invoice.paid
     invoice.payment_failed
+    payment_intent.processing
     payment_intent.succeeded
     charge.refunded
   ].freeze
@@ -47,6 +48,8 @@ class StripeWebhookHandler
       handle_invoice_paid
     when "invoice.payment_failed"
       handle_invoice_payment_failed
+    when "payment_intent.processing"
+      handle_payment_intent_processing
     when "payment_intent.succeeded"
       handle_payment_intent_succeeded
     when "charge.refunded"
@@ -72,6 +75,15 @@ class StripeWebhookHandler
     AuditLog.log(action: "invoice.payment_failed", resource: invoice)
   end
 
+  def handle_payment_intent_processing
+    payment_intent = @event.data.object
+
+    payment = Payment.find_by(stripe_payment_intent_id: payment_intent.id)
+    return unless payment
+
+    payment.mark_processing!
+  end
+
   def handle_payment_intent_succeeded
     payment_intent = @event.data.object
 
@@ -83,6 +95,9 @@ class StripeWebhookHandler
       stripe_charge_id: payment_intent.latest_charge,
       last_four: extract_last_four(payment_intent)
     )
+
+    # Enqueue receipt email job
+    PaymentReceiptJob.perform_later(payment.id)
   end
 
   def handle_charge_refunded

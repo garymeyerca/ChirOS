@@ -1,0 +1,27 @@
+<h1 class="page-title">Book an Appointment</h1>
+<p class="page-description">Select the type of session you'd like to schedule.</p>
+
+<% if @service_types.any? %>
+  <div class="public-card">
+    <ul class="service-list">
+      <% @service_types.each do |service| %>
+        <%= link_to public_booking_availability_path(token: @token, service_type_id: service.id), class: "service-item", style: "text-decoration: none; color: inherit;" do %>
+          <div class="service-info">
+            <h4><%= service.name %></h4>
+            <p><%= service.duration_minutes %> minutes</p>
+          </div>
+          <div class="service-price">
+            <%= number_to_currency(service.default_rate_cents / 100.0) %>
+          </div>
+        <% end %>
+      <% end %>
+    </ul>
+  </div>
+<% else %>
+  <div class="public-card">
+    <div class="no-slots">
+      <p>No services are currently available for online booking.</p>
+      <p style="margin-top: 0.5rem;">Please contact the practice directly to schedule an appointment.</p>
+    </div>
+  </div>
+<% end %>

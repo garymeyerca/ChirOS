@@ -35,7 +35,8 @@ class RegistrationsController < ApplicationController
         # Log them in
         start_new_session_for(@user)
 
-        redirect_to dashboard_path, notice: "Welcome to TherapyOS! Your practice has been created."
+        # Redirect to onboarding
+        redirect_to onboarding_path, notice: "Welcome to TherapyOS! Let's set up your practice."
       else
         render :new, status: :unprocessable_entity
       end

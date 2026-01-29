@@ -10,15 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "baa_signed_at"
+    t.string "compliance_profile"
     t.datetime "created_at", null: false
     t.string "data_residency", default: "us"
+    t.string "jurisdiction"
     t.string "name", null: false
+    t.datetime "onboarding_completed_at"
+    t.string "onboarding_step", default: "welcome"
+    t.string "practice_display_name"
+    t.integer "reminder_hours_before", default: 24
+    t.string "reply_to_email"
+    t.integer "self_booking_advance_days", default: 30
+    t.boolean "self_booking_enabled", default: false
+    t.integer "self_booking_minimum_notice_hours", default: 24
+    t.boolean "self_booking_requires_approval", default: true
+    t.boolean "send_appointment_reminders", default: true
+    t.boolean "send_payment_receipts", default: true
     t.jsonb "settings", default: {}, null: false
     t.string "stripe_account_id"
     t.string "subdomain", null: false
@@ -29,19 +42,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
 
   create_table "appointments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
+    t.datetime "approved_at"
+    t.uuid "approved_by_id"
+    t.uuid "booking_token_id"
     t.string "cancellation_reason"
     t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.datetime "ends_at", null: false
     t.text "internal_notes"
+    t.datetime "reminder_sent_at"
+    t.string "reminder_token"
+    t.boolean "requires_approval", default: false
     t.uuid "service_type_id", null: false
     t.datetime "starts_at", null: false
     t.string "status", default: "scheduled", null: false
     t.datetime "updated_at", null: false
     t.uuid "user_id", null: false
     t.index ["account_id"], name: "index_appointments_on_account_id"
+    t.index ["approved_by_id"], name: "index_appointments_on_approved_by_id"
+    t.index ["booking_token_id"], name: "index_appointments_on_booking_token_id"
     t.index ["client_id", "starts_at"], name: "index_appointments_on_client_id_and_starts_at"
     t.index ["client_id"], name: "index_appointments_on_client_id"
+    t.index ["reminder_token"], name: "index_appointments_on_reminder_token", unique: true, where: "(reminder_token IS NOT NULL)"
+    t.index ["requires_approval"], name: "index_appointments_on_requires_approval", where: "(requires_approval = true)"
     t.index ["service_type_id"], name: "index_appointments_on_service_type_id"
     t.index ["status"], name: "index_appointments_on_status"
     t.index ["user_id", "starts_at"], name: "index_appointments_on_user_id_and_starts_at"
@@ -79,6 +102,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
     t.index ["service_type_id"], name: "index_availability_blocks_on_service_type_id"
     t.index ["user_id", "starts_at", "ends_at"], name: "index_availability_blocks_on_user_id_and_starts_at_and_ends_at"
     t.index ["user_id"], name: "index_availability_blocks_on_user_id"
+  end
+
+  create_table "booking_tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.boolean "active", default: true, null: false
+    t.uuid "client_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "expires_at"
+    t.integer "max_uses"
+    t.string "purpose", default: "booking", null: false
+    t.string "token", null: false
+    t.datetime "updated_at", null: false
+    t.integer "uses_count", default: 0, null: false
+    t.index ["account_id", "purpose"], name: "index_booking_tokens_on_account_id_and_purpose"
+    t.index ["account_id"], name: "index_booking_tokens_on_account_id"
+    t.index ["active"], name: "index_booking_tokens_on_active"
+    t.index ["client_id"], name: "index_booking_tokens_on_client_id"
+    t.index ["expires_at"], name: "index_booking_tokens_on_expires_at"
+    t.index ["token"], name: "index_booking_tokens_on_token", unique: true
   end
 
   create_table "clients", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -173,6 +215,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
   create_table "memberships", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.datetime "created_at", null: false
+    t.date "license_expiry"
+    t.string "license_number"
+    t.string "license_state"
+    t.string "license_type"
+    t.string "npi_number"
     t.jsonb "permissions", default: {}, null: false
     t.string "role", default: "staff", null: false
     t.datetime "updated_at", null: false
@@ -197,6 +244,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
     t.index ["created_at"], name: "index_note_amendments_on_created_at"
   end
 
+  create_table "onboarding_steps", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.string "status", default: "pending", null: false
+    t.string "step_key", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "step_key"], name: "index_onboarding_steps_on_account_id_and_step_key", unique: true
+    t.index ["account_id"], name: "index_onboarding_steps_on_account_id"
+    t.index ["status"], name: "index_onboarding_steps_on_status"
+  end
+
   create_table "payments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.integer "amount_cents", null: false
@@ -204,6 +264,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
     t.datetime "created_at", null: false
     t.uuid "invoice_id", null: false
     t.string "last_four"
+    t.string "receipt_number"
+    t.datetime "receipt_sent_at"
     t.string "status", default: "pending", null: false
     t.string "stripe_charge_id"
     t.string "stripe_payment_intent_id"
@@ -211,6 +273,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
     t.index ["account_id"], name: "index_payments_on_account_id"
     t.index ["client_id"], name: "index_payments_on_client_id"
     t.index ["invoice_id"], name: "index_payments_on_invoice_id"
+    t.index ["receipt_number"], name: "index_payments_on_receipt_number", unique: true, where: "(receipt_number IS NOT NULL)"
     t.index ["status"], name: "index_payments_on_status"
   end
 
@@ -277,14 +340,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
   end
 
   add_foreign_key "appointments", "accounts"
+  add_foreign_key "appointments", "booking_tokens"
   add_foreign_key "appointments", "clients"
   add_foreign_key "appointments", "service_types"
   add_foreign_key "appointments", "users"
+  add_foreign_key "appointments", "users", column: "approved_by_id"
   add_foreign_key "audit_logs", "accounts"
   add_foreign_key "audit_logs", "users"
   add_foreign_key "availability_blocks", "accounts"
   add_foreign_key "availability_blocks", "service_types"
   add_foreign_key "availability_blocks", "users"
+  add_foreign_key "booking_tokens", "accounts"
+  add_foreign_key "booking_tokens", "clients"
   add_foreign_key "clients", "accounts"
   add_foreign_key "clinical_notes", "accounts"
   add_foreign_key "clinical_notes", "appointments"
@@ -299,6 +366,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_28_210547) do
   add_foreign_key "note_amendments", "accounts"
   add_foreign_key "note_amendments", "clinical_notes"
   add_foreign_key "note_amendments", "users", column: "author_id"
+  add_foreign_key "onboarding_steps", "accounts"
   add_foreign_key "payments", "accounts"
   add_foreign_key "payments", "clients"
   add_foreign_key "payments", "invoices"

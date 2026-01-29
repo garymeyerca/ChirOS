@@ -1,0 +1,40 @@
+<% content_for :stripe do %><% end %>
+
+<h1 class="page-title">Complete Your Payment</h1>
+<p class="page-description">Invoice #<%= @invoice.invoice_number %></p>
+
+<div class="public-card">
+  <div class="detail-list" style="margin-bottom: 1.5rem;">
+    <div class="detail-item">
+      <span class="detail-label">Invoice</span>
+      <span class="detail-value">#<%= @invoice.invoice_number %></span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Amount Due</span>
+      <span class="detail-value" style="font-size: 1.25rem; color: var(--color-sage-dark);"><%= number_to_currency(@amount.to_f) %></span>
+    </div>
+  </div>
+
+  <div data-controller="stripe-payment"
+       data-stripe-payment-publishable-key-value="<%= ENV['STRIPE_PUBLISHABLE_KEY'] %>"
+       data-stripe-payment-create-intent-url-value="<%= public_payment_path(token: @token, invoice_id: @invoice.id) %>"
+       data-stripe-payment-success-url-value="<%= public_payment_success_path(token: @token, invoice_id: @invoice.id) %>">
+
+    <div id="payment-message" data-stripe-payment-target="message" style="display: none;"></div>
+
+    <form id="payment-form" data-stripe-payment-target="form" data-action="submit->stripe-payment#submit">
+      <div id="payment-element" data-stripe-payment-target="element">
+        <!-- Stripe Elements will be mounted here -->
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-stripe-payment-target="button">
+        <span data-stripe-payment-target="buttonText">Pay <%= number_to_currency(@amount.to_f) %></span>
+        <span data-stripe-payment-target="spinner" style="display: none;">Processing...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<p style="text-align: center; font-size: 0.75rem; color: var(--color-text-light); margin-top: 1rem;">
+  Payments are processed securely by Stripe. Your card details are never stored on our servers.
+</p>

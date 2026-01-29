@@ -1,0 +1,45 @@
+<h1 class="page-title">Confirm Your Appointment</h1>
+<p class="page-description">Please review the details below.</p>
+
+<div class="public-card">
+  <div class="detail-list">
+    <div class="detail-item">
+      <span class="detail-label">Service</span>
+      <span class="detail-value"><%= @service_type.name %></span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Date</span>
+      <span class="detail-value"><%= @starts_at.in_time_zone(@account.timezone).strftime("%A, %B %d, %Y") %></span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Time</span>
+      <span class="detail-value"><%= @starts_at.in_time_zone(@account.timezone).strftime("%l:%M %p").strip %></span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Duration</span>
+      <span class="detail-value"><%= @service_type.duration_minutes %> minutes</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Rate</span>
+      <span class="detail-value"><%= number_to_currency(@service_type.default_rate_cents / 100.0) %></span>
+    </div>
+  </div>
+
+  <% if @account.self_booking_requires_approval? %>
+    <p style="text-align: center; font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">
+      This appointment will require approval from your provider.
+    </p>
+  <% end %>
+
+  <%= form_with url: public_booking_path(
+        token: @token,
+        service_type_id: @service_type.id,
+        starts_at: @starts_at.iso8601
+      ), method: :post do |form| %>
+    <%= form.submit "Confirm Booking", class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div style="text-align: center; margin-top: 1rem;">
+  <%= link_to "Back to times", public_booking_availability_path(token: @token, service_type_id: @service_type.id), class: "btn btn-secondary", style: "width: auto; display: inline-flex;" %>
+</div>

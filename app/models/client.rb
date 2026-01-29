@@ -19,6 +19,7 @@ class Client < ApplicationRecord
   has_many :stripe_customers, dependent: :destroy
   has_many :invoices, dependent: :destroy
   has_many :payments, dependent: :destroy
+  has_many :booking_tokens, dependent: :destroy
 
   validates :calendar_identifier, presence: true, uniqueness: { scope: :account_id }
   validates :status, presence: true, inclusion: { in: STATUSES }
@@ -38,6 +39,30 @@ class Client < ApplicationRecord
 
   def active?
     status == "active"
+  end
+
+  def has_email?
+    email.present?
+  end
+
+  def active_booking_token
+    booking_tokens.valid_tokens.for_booking.first
+  end
+
+  def create_booking_token!(expires_in: 30.days, max_uses: nil)
+    booking_tokens.create!(
+      purpose: "booking",
+      expires_at: expires_in.from_now,
+      max_uses: max_uses
+    )
+  end
+
+  def create_payment_token!(expires_in: 7.days, max_uses: 1)
+    booking_tokens.create!(
+      purpose: "payment",
+      expires_at: expires_in.from_now,
+      max_uses: max_uses
+    )
   end
 
   private

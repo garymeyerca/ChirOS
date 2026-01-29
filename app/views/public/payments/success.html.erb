@@ -1,0 +1,38 @@
+<div class="public-card">
+  <div class="confirmation-box">
+    <div class="confirmation-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+
+    <h1 class="page-title">Payment Successful!</h1>
+    <p class="page-description">
+      Thank you for your payment.
+      <% if current_client.has_email? && @account.send_payment_receipts? %>
+        A receipt has been sent to your email.
+      <% end %>
+    </p>
+
+    <div class="detail-list">
+      <div class="detail-item">
+        <span class="detail-label">Invoice</span>
+        <span class="detail-value">#<%= @invoice.invoice_number %></span>
+      </div>
+      <% if @payment %>
+        <div class="detail-item">
+          <span class="detail-label">Receipt</span>
+          <span class="detail-value">#<%= @payment.receipt_number %></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Amount Paid</span>
+          <span class="detail-value"><%= number_to_currency(@payment.amount.to_f) %></span>
+        </div>
+      <% end %>
+    </div>
+
+    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 1.5rem;">
+      Please save this page for your records.
+    </p>
+  </div>
+</div>

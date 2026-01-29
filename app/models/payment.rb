@@ -12,14 +12,18 @@ class Payment < ApplicationRecord
 
   validates :amount_cents, presence: true, numericality: { greater_than: 0 }
   validates :status, presence: true, inclusion: { in: STATUSES }
+  validates :receipt_number, uniqueness: true, allow_nil: true
 
   monetize :amount_cents, as: :amount
+
+  before_create :generate_receipt_number
 
   scope :pending, -> { where(status: "pending") }
   scope :processing, -> { where(status: "processing") }
   scope :succeeded, -> { where(status: "succeeded") }
   scope :failed, -> { where(status: "failed") }
   scope :refunded, -> { where(status: "refunded") }
+  scope :needs_receipt, -> { succeeded.where(receipt_sent_at: nil) }
 
   after_save :check_invoice_paid, if: :saved_change_to_status?
 
@@ -29,6 +33,15 @@ class Payment < ApplicationRecord
 
   def refunded?
     status == "refunded"
+  end
+
+  def processing?
+    status == "processing"
+  end
+
+  def mark_processing!
+    update!(status: "processing")
+    AuditLog.log(action: "payment.processing", resource: self)
   end
 
   def mark_succeeded!
@@ -46,10 +59,31 @@ class Payment < ApplicationRecord
     AuditLog.log(action: "payment.refunded", resource: self)
   end
 
+  def receipt_sent?
+    receipt_sent_at.present?
+  end
+
+  def mark_receipt_sent!
+    update!(receipt_sent_at: Time.current)
+  end
+
+  def receipt_due?
+    succeeded? && !receipt_sent?
+  end
+
   private
 
   def check_invoice_paid
     return unless succeeded? && invoice.fully_paid?
     invoice.mark_paid! if invoice.may_mark_paid?
+  end
+
+  def generate_receipt_number
+    return if receipt_number.present?
+
+    loop do
+      self.receipt_number = "RCP-#{SecureRandom.alphanumeric(8).upcase}"
+      break unless self.class.exists?(receipt_number: receipt_number)
+    end
   end
 end

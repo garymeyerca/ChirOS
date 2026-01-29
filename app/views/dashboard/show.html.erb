@@ -1,3 +1,25 @@
+<% if @show_onboarding_banner %>
+  <div class="onboarding-banner">
+    <div>
+      <h3 class="onboarding-banner-title">Complete Your Practice Setup</h3>
+      <p class="onboarding-banner-text">You're <%= current_account.onboarding_progress_percentage %>% done with setup.</p>
+    </div>
+    <%= link_to "Continue Setup", onboarding_path, class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<% if @pending_approval_count > 0 %>
+  <div class="pending-approval-banner">
+    <div class="pending-approval-content">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--color-terracotta)" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+      </svg>
+      <span><%= pluralize(@pending_approval_count, "appointment request") %> pending approval</span>
+    </div>
+    <%= link_to "Review", pending_approval_appointments_path, class: "pending-approval-link" %>
+  </div>
+<% end %>
+
 <div class="page-header">
   <h1 class="page-title">Dashboard</h1>
   <%= link_to new_appointment_path, class: "btn btn-primary" do %>
@@ -8,38 +30,30 @@
   <% end %>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+<div class="grid-responsive">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title">Today's Appointments</h3>
     </div>
     <div class="card-body">
       <% if @today_appointments.any? %>
-        <ul style="list-style: none;">
+        <ul class="appointment-list">
           <% @today_appointments.each do |appointment| %>
-            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
-              <div style="flex: 1; min-width: 0;">
-                <p style="font-weight: 500; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                  <%= appointment.calendar_title %>
-                </p>
-                <p style="font-size: 0.875rem; color: var(--color-text-muted);">
-                  <%= appointment.starts_at.strftime("%I:%M %p") %> - <%= appointment.ends_at.strftime("%I:%M %p") %>
-                </p>
-                <p style="font-size: 0.75rem; color: var(--color-text-light);">
-                  <%= appointment.service_type.name %>
-                </p>
+            <li class="appointment-item">
+              <div class="appointment-info">
+                <p class="appointment-title"><%= appointment.calendar_title %></p>
+                <p class="appointment-time"><%= appointment.starts_at.strftime("%I:%M %p") %> - <%= appointment.ends_at.strftime("%I:%M %p") %></p>
+                <p class="appointment-service"><%= appointment.service_type.name %></p>
               </div>
-              <div style="display: flex; align-items: center; gap: 0.75rem; margin-left: 1rem;">
-                <span class="badge <%= status_badge_class(appointment.status) %>">
-                  <%= appointment.status.humanize %>
-                </span>
-                <%= link_to "View", appointment_path(appointment), class: "btn btn-secondary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem;" %>
+              <div class="appointment-actions">
+                <span class="badge <%= status_badge_class(appointment.status) %>"><%= appointment.status.humanize %></span>
+                <%= link_to "View", appointment_path(appointment), class: "btn btn-secondary btn-sm" %>
               </div>
             </li>
           <% end %>
         </ul>
       <% else %>
-        <p style="color: var(--color-text-muted); font-size: 0.875rem;">No appointments scheduled for today.</p>
+        <p class="empty-state">No appointments scheduled for today.</p>
       <% end %>
     </div>
   </div>
@@ -50,23 +64,19 @@
     </div>
     <div class="card-body">
       <% if @upcoming_appointments.any? %>
-        <ul style="list-style: none;">
+        <ul class="appointment-list">
           <% @upcoming_appointments.each do |appointment| %>
-            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
-              <div style="flex: 1; min-width: 0;">
-                <p style="font-weight: 500; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                  <%= appointment.calendar_title %>
-                </p>
-                <p style="font-size: 0.875rem; color: var(--color-text-muted);">
-                  <%= appointment.starts_at.strftime("%b %d, %Y at %I:%M %p") %>
-                </p>
+            <li class="appointment-item">
+              <div class="appointment-info">
+                <p class="appointment-title"><%= appointment.calendar_title %></p>
+                <p class="appointment-time"><%= appointment.starts_at.strftime("%b %d, %Y at %I:%M %p") %></p>
               </div>
-              <%= link_to "View", appointment_path(appointment), class: "btn btn-secondary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem; margin-left: 1rem;" %>
+              <%= link_to "View", appointment_path(appointment), class: "btn btn-secondary btn-sm" %>
             </li>
           <% end %>
         </ul>
       <% else %>
-        <p style="color: var(--color-text-muted); font-size: 0.875rem;">No upcoming appointments.</p>
+        <p class="empty-state">No upcoming appointments.</p>
       <% end %>
     </div>
   </div>

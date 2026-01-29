@@ -1,0 +1,49 @@
+<div class="public-card">
+  <div class="confirmation-box">
+    <div class="confirmation-icon">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+
+    <% if @appointment.pending_approval? %>
+      <h1 class="page-title">Booking Request Submitted</h1>
+      <p class="page-description">
+        Your appointment request has been sent for approval.
+        You'll receive a confirmation email once it's been reviewed.
+      </p>
+      <span class="pending-badge">Pending Approval</span>
+    <% else %>
+      <h1 class="page-title">Appointment Confirmed!</h1>
+      <p class="page-description">
+        Your appointment has been booked successfully.
+        <% if current_client.has_email? %>
+          A confirmation email has been sent to you.
+        <% end %>
+      </p>
+    <% end %>
+
+    <div class="detail-list">
+      <div class="detail-item">
+        <span class="detail-label">Reference</span>
+        <span class="detail-value"><%= current_client.calendar_identifier %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Service</span>
+        <span class="detail-value"><%= @appointment.service_type.name %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Date</span>
+        <span class="detail-value"><%= @appointment.starts_at.in_time_zone(@account.timezone).strftime("%A, %B %d, %Y") %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Time</span>
+        <span class="detail-value"><%= @appointment.starts_at.in_time_zone(@account.timezone).strftime("%l:%M %p").strip %></span>
+      </div>
+    </div>
+
+    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 1.5rem;">
+      If you need to make changes, please contact the practice directly.
+    </p>
+  </div>
+</div>
