@@ -16,6 +16,11 @@
         </svg>
         <span class="nav-name">TherapyOS</span>
       </div>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round"/>
+        </svg>
+      </button>
       <div class="nav-links">
         <a href="#features" class="nav-link">Features</a>
         <a href="#pricing" class="nav-link">Pricing</a>
@@ -508,6 +513,7 @@
     line-height: 1.6;
     background: var(--color-cream);
     overflow-x: hidden;
+    width: 100%;
   }
 
   /* Navigation */
@@ -805,12 +811,28 @@
 
   .calendar-item {
     display: grid;
-    grid-template-columns: 80px 90px 1fr;
-    gap: var(--space-sm);
+    grid-template-columns: 70px 80px 1fr;
+    gap: var(--space-xs);
     padding: var(--space-sm);
     border-radius: var(--radius-sm);
     background: var(--color-cream);
     font-size: 0.875rem;
+  }
+
+  @media (max-width: 480px) {
+    .calendar-item {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .cal-time {
+      font-size: 0.8125rem;
+    }
+
+    .cal-client,
+    .cal-type {
+      font-size: 0.75rem;
+    }
   }
 
   .calendar-item.active {
@@ -1506,10 +1528,21 @@
     font-size: 0.875rem;
   }
 
+  /* Mobile Navigation Toggle */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--color-text);
+  }
+
   /* Responsive */
   @media (max-width: 1024px) {
     .hero-grid {
       grid-template-columns: 1fr;
+      padding: var(--space-lg) var(--space-md) 0;
     }
 
     .hero-content {
@@ -1538,6 +1571,10 @@
       grid-template-columns: 1fr;
     }
 
+    .privacy-visual {
+      order: -1;
+    }
+
     .features-grid {
       grid-template-columns: 1fr;
     }
@@ -1557,15 +1594,104 @@
   }
 
   @media (max-width: 768px) {
+    :root {
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+    }
+
     .nav {
-      flex-direction: column;
-      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      position: relative;
+    }
+
+    .nav-toggle {
+      display: block;
+      position: absolute;
+      right: var(--space-md);
+      top: 50%;
+      transform: translateY(-50%);
     }
 
     .nav-links {
-      flex-wrap: wrap;
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      z-index: 100;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .nav-link {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-link:last-of-type {
+      border-bottom: none;
+    }
+
+    .nav-cta {
+      margin-top: var(--space-sm);
+      text-align: center;
+      display: block;
+    }
+
+    .hero {
+      min-height: auto;
+      padding-bottom: var(--space-xl);
+    }
+
+    .hero-grid {
+      padding: var(--space-lg) var(--space-md) 0;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
       justify-content: center;
-      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .hero-trust {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hero-wave {
+      height: 60px;
+    }
+
+    .problem-section,
+    .features-section,
+    .privacy-section,
+    .testimonials-section,
+    .pricing-section,
+    .cta-section {
+      padding: var(--space-xl) var(--space-md);
     }
 
     .problem-stats {
@@ -1573,16 +1699,163 @@
       gap: var(--space-lg);
     }
 
+    .stat-number {
+      font-size: 2.5rem;
+    }
+
+    .solution-card {
+      padding: var(--space-md);
+    }
+
+    .feature-card {
+      padding: var(--space-md);
+    }
+
+    .feature-visual {
+      padding: var(--space-sm);
+    }
+
+    .privacy-point {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .point-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .testimonial-card {
+      padding: var(--space-md);
+    }
+
+    .testimonial-quote {
+      font-size: 1rem;
+    }
+
+    .pricing-main,
+    .pricing-features {
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .price-amount {
+      font-size: 3rem;
+    }
+
+    .footer {
+      padding: var(--space-lg) var(--space-md);
+    }
+
     .footer-content {
       grid-template-columns: 1fr;
+      gap: var(--space-lg);
     }
 
     .footer-links {
       grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      --space-lg: 1.5rem;
+      --space-xl: 1.5rem;
+      --space-2xl: 2rem;
     }
 
-    .cta-form {
-      flex-direction: column;
+    .nav-name {
+      font-size: 1.25rem;
+    }
+
+    .nav-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    .hero-badge {
+      font-size: 0.75rem;
+      padding: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+    }
+
+    .problem-title,
+    .features-title,
+    .privacy-title,
+    .testimonials-title,
+    .pricing-title,
+    .cta-title {
+      font-size: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+    }
+
+    .feature-card h3,
+    .solution-card h3 {
+      font-size: 1.125rem;
+    }
+
+    .mini-calendar {
+      max-width: 100%;
+    }
+
+    .shield-graphic svg {
+      width: 80px;
+      height: 100px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 0.75rem;
+    }
+
+    .author-info strong {
+      font-size: 0.9rem;
+    }
+
+    .author-info span {
+      font-size: 0.75rem;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+    }
+
+    .pricing-feature {
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    .footer-brand .nav-brand {
+      justify-content: center;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
     }
   }
 </style>

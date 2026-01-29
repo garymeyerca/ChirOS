@@ -28,6 +28,10 @@ Rails.application.routes.draw do
     get :complete
   end
 
+  # Settings
+  resource :settings, only: [:show, :update]
+  resources :availability_blocks, except: [:show]
+
   # Scheduling
   resources :service_types
   resources :appointments do
