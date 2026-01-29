@@ -18,6 +18,12 @@ class User < ApplicationRecord
 
   validates :email_address, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
 
+  scope :practitioners, ->(account) {
+    joins(:memberships)
+      .where(memberships: { account_id: account.id, role: [:owner, :admin, :practitioner] })
+      .distinct
+  }
+
   def locked?
     locked_at.present? && locked_at > LOCKOUT_DURATION.ago
   end

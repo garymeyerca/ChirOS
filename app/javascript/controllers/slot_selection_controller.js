@@ -4,7 +4,6 @@ export default class extends Controller {
   static targets = ["slot"]
 
   connect() {
-    // Add hover effects to slots
     this.slotTargets.forEach(slot => {
       slot.addEventListener("mouseenter", () => this.highlight(slot))
       slot.addEventListener("mouseleave", () => this.unhighlight(slot))
@@ -13,27 +12,21 @@ export default class extends Controller {
 
   highlight(slot) {
     if (!slot.classList.contains("selected")) {
-      slot.style.borderColor = "var(--color-sage)"
-      slot.style.background = "var(--color-sage-light)"
+      slot.classList.add("slot-highlighted")
     }
   }
 
   unhighlight(slot) {
     if (!slot.classList.contains("selected")) {
-      slot.style.borderColor = ""
-      slot.style.background = ""
+      slot.classList.remove("slot-highlighted")
     }
   }
 
   select(event) {
-    // Remove selected from all slots
     this.slotTargets.forEach(slot => {
-      slot.classList.remove("selected")
-      slot.style.borderColor = ""
-      slot.style.background = ""
+      slot.classList.remove("selected", "slot-highlighted")
     })
 
-    // Add selected to clicked slot
     event.currentTarget.classList.add("selected")
   }
 }

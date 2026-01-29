@@ -1,0 +1,14 @@
+one:
+  name: Test Practice
+  subdomain: test-practice
+  timezone: America/New_York
+  onboarding_step: completed
+  onboarding_completed_at: <%= 1.week.ago %>
+  self_booking_enabled: true
+
+two:
+  name: Other Practice
+  subdomain: other-practice
+  timezone: America/Los_Angeles
+  onboarding_step: completed
+  onboarding_completed_at: <%= 1.week.ago %>

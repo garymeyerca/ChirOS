@@ -1,0 +1,44 @@
+one:
+  account: one
+  user: practitioner
+  client: one
+  service_type: one
+  starts_at: <%= 1.day.from_now %>
+  ends_at: <%= 1.day.from_now + 1.hour %>
+  status: scheduled
+
+scheduled:
+  account: one
+  user: practitioner
+  client: one
+  service_type: one
+  starts_at: <%= 2.days.from_now %>
+  ends_at: <%= 2.days.from_now + 1.hour %>
+  status: scheduled
+
+confirmed:
+  account: one
+  user: practitioner
+  client: two
+  service_type: one
+  starts_at: <%= 3.days.from_now %>
+  ends_at: <%= 3.days.from_now + 1.hour %>
+  status: confirmed
+
+completed:
+  account: one
+  user: practitioner
+  client: one
+  service_type: one
+  starts_at: <%= 1.day.ago %>
+  ends_at: <%= 1.day.ago + 1.hour %>
+  status: completed
+
+appointment_account_two:
+  account: two
+  user: practitioner_account_two
+  client: client_account_two
+  service_type: type_account_two
+  starts_at: <%= 1.day.from_now %>
+  ends_at: <%= 1.day.from_now + 1.hour %>
+  status: scheduled

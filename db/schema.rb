@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,6 +58,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.string "status", default: "scheduled", null: false
     t.datetime "updated_at", null: false
     t.uuid "user_id", null: false
+    t.index ["account_id", "status"], name: "index_appointments_on_account_and_status"
+    t.index ["account_id", "user_id"], name: "index_appointments_on_account_and_user"
     t.index ["account_id"], name: "index_appointments_on_account_id"
     t.index ["approved_by_id"], name: "index_appointments_on_approved_by_id"
     t.index ["booking_token_id"], name: "index_appointments_on_booking_token_id"
@@ -82,6 +84,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.string "resource_type", null: false
     t.string "user_agent"
     t.uuid "user_id"
+    t.index ["account_id", "action"], name: "index_audit_logs_on_account_and_action"
     t.index ["account_id"], name: "index_audit_logs_on_account_id"
     t.index ["action"], name: "index_audit_logs_on_action"
     t.index ["created_at"], name: "index_audit_logs_on_created_at"
@@ -163,6 +166,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.string "status", default: "draft", null: false
     t.text "treatment_plan"
     t.datetime "updated_at", null: false
+    t.index ["account_id", "status"], name: "index_clinical_notes_on_account_and_status"
     t.index ["account_id"], name: "index_clinical_notes_on_account_id"
     t.index ["appointment_id"], name: "index_clinical_notes_on_appointment_id"
     t.index ["author_id"], name: "index_clinical_notes_on_author_id"
@@ -207,6 +211,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.index ["account_id", "invoice_number"], name: "index_invoices_on_account_id_and_invoice_number", unique: true
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["appointment_id"], name: "index_invoices_on_appointment_id"
+    t.index ["client_id", "status"], name: "index_invoices_on_client_and_status"
     t.index ["client_id"], name: "index_invoices_on_client_id"
     t.index ["deleted_at"], name: "index_invoices_on_deleted_at"
     t.index ["status"], name: "index_invoices_on_status"
@@ -272,6 +277,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_payments_on_account_id"
     t.index ["client_id"], name: "index_payments_on_client_id"
+    t.index ["invoice_id", "status"], name: "index_payments_on_invoice_and_status"
     t.index ["invoice_id"], name: "index_payments_on_invoice_id"
     t.index ["receipt_number"], name: "index_payments_on_receipt_number", unique: true, where: "(receipt_number IS NOT NULL)"
     t.index ["status"], name: "index_payments_on_status"
@@ -300,6 +306,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_100007) do
     t.datetime "updated_at", null: false
     t.string "user_agent"
     t.uuid "user_id", null: false
+    t.index ["user_id", "last_active_at"], name: "index_sessions_on_user_and_last_active"
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 

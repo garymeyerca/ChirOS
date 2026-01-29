@@ -49,6 +49,27 @@ class Rack::Attack
     end
   end
 
+  # Rate limit client creation (sensitive PHI data)
+  throttle("clients/create", limit: 10, period: 1.minute) do |req|
+    if req.path == "/clients" && req.post?
+      req.ip
+    end
+  end
+
+  # Rate limit clinical note viewing (sensitive PHI data)
+  throttle("clinical_notes/view", limit: 30, period: 1.minute) do |req|
+    if req.path.match?(%r{^/appointments/\d+/clinical_note}) && req.get?
+      req.ip
+    end
+  end
+
+  # Rate limit invoice viewing (sensitive financial data)
+  throttle("invoices/view", limit: 30, period: 1.minute) do |req|
+    if req.path.match?(%r{^/invoices/\d+}) && req.get?
+      req.ip
+    end
+  end
+
   # Block suspicious requests
   blocklist("block/bad_paths") do |req|
     Rack::Attack::Fail2Ban.filter("pentest-#{req.ip}", maxretry: 3, findtime: 10.minutes, bantime: 1.hour) do

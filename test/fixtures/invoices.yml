@@ -1,0 +1,35 @@
+one:
+  account: one
+  client: one
+  invoice_number: INV-2026-00001
+  subtotal_cents: 15000
+  tax_cents: 0
+  total_cents: 15000
+  status: open
+
+draft_invoice:
+  account: one
+  client: two
+  invoice_number: INV-2026-00002
+  subtotal_cents: 20000
+  tax_cents: 1000
+  total_cents: 21000
+  status: draft
+
+paid_invoice:
+  account: one
+  client: one
+  invoice_number: INV-2026-00003
+  subtotal_cents: 15000
+  tax_cents: 0
+  total_cents: 15000
+  status: paid
+
+invoice_account_two:
+  account: two
+  client: client_account_two
+  invoice_number: INV-2026-00004
+  subtotal_cents: 15000
+  tax_cents: 0
+  total_cents: 15000
+  status: open

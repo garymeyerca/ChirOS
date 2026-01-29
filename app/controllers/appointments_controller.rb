@@ -120,10 +120,13 @@ class AppointmentsController < ApplicationController
 
   def filter_appointments(appointments)
     if params[:start_date].present? && params[:end_date].present?
-      appointments = appointments.for_date_range(
-        Time.zone.parse(params[:start_date]),
-        Time.zone.parse(params[:end_date])
-      )
+      begin
+        start_date = Time.zone.parse(params[:start_date])
+        end_date = Time.zone.parse(params[:end_date])
+        appointments = appointments.for_date_range(start_date, end_date) if start_date && end_date
+      rescue ArgumentError
+        flash.now[:alert] = "Invalid date format provided"
+      end
     end
 
     appointments = appointments.where(status: params[:status]) if params[:status].present?

@@ -1,6 +1,8 @@
 class Payment < ApplicationRecord
   include AccountScoped
 
+  RECEIPT_PREFIX = "RCP-".freeze
+
   encrypts :stripe_payment_intent_id
   encrypts :stripe_charge_id
   encrypts :last_four
@@ -82,7 +84,7 @@ class Payment < ApplicationRecord
     return if receipt_number.present?
 
     loop do
-      self.receipt_number = "RCP-#{SecureRandom.alphanumeric(8).upcase}"
+      self.receipt_number = "#{RECEIPT_PREFIX}#{SecureRandom.alphanumeric(8).upcase}"
       break unless self.class.exists?(receipt_number: receipt_number)
     end
   end

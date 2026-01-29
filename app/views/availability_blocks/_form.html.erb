@@ -1,12 +1,5 @@
-<%= form_with model: @availability_block, local: true do |f| %>
-  <% if @availability_block.errors.any? %>
-    <div class="flash-message flash-alert" style="margin-bottom: 1.5rem;">
-      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-      </svg>
-      <span><%= @availability_block.errors.full_messages.to_sentence %></span>
-    </div>
-  <% end %>
+<%= form_with model: @availability_block, local: true, data: { controller: "rrule-builder", action: "submit->rrule-builder#submitForm" } do |f| %>
+  <%= render "shared/form_errors", record: @availability_block %>
 
   <div style="display: flex; flex-direction: column; gap: 1.5rem;">
     <!-- Schedule -->
@@ -37,10 +30,10 @@
         <div class="form-group" data-controller="toggle-section">
           <label class="form-label" style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; margin-bottom: 1rem;">
             <input type="checkbox"
-                   id="recurring_toggle"
                    <%= "checked" if @availability_block.rrule.present? %>
-                   data-action="change->toggle-section#toggle"
+                   data-action="change->toggle-section#toggle change->rrule-builder#toggle"
                    data-toggle-section-target="toggle"
+                   data-rrule-builder-target="toggle"
                    style="width: 18px; height: 18px; accent-color: var(--color-sage);">
             <span>Recurring schedule</span>
           </label>
@@ -49,25 +42,32 @@
             <div style="background: var(--color-cream); padding: 1rem; border-radius: 10px;">
               <div class="form-group" style="margin-bottom: 1rem;">
                 <label class="form-label">Frequency</label>
-                <select id="rrule_freq" class="form-select" data-action="change->rrule-builder#update" style="max-width: 200px;">
+                <select class="form-select"
+                        data-action="change->rrule-builder#update"
+                        data-rrule-builder-target="frequency"
+                        style="max-width: 200px;">
                   <option value="WEEKLY" selected>Weekly</option>
                   <option value="DAILY">Daily</option>
                 </select>
               </div>
 
-              <div class="form-group" id="weekday_selection" style="margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Days of Week</label>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                   <% %w[SU MO TU WE TH FR SA].each_with_index do |day, idx| %>
                     <label style="display: flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.75rem; background: white; border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; font-size: 0.875rem;">
-                      <input type="checkbox" name="weekdays[]" value="<%= day %>" style="accent-color: var(--color-sage);">
+                      <input type="checkbox"
+                             value="<%= day %>"
+                             data-action="change->rrule-builder#update"
+                             data-rrule-builder-target="weekday"
+                             style="accent-color: var(--color-sage);">
                       <%= %w[Sun Mon Tue Wed Thu Fri Sat][idx] %>
                     </label>
                   <% end %>
                 </div>
               </div>
 
-              <%= f.hidden_field :rrule, id: "rrule_field" %>
+              <%= f.hidden_field :rrule, data: { rrule_builder_target: "field" } %>
             </div>
           </div>
         </div>
@@ -95,58 +95,3 @@
     </div>
   </div>
 <% end %>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const form = document.querySelector('form');
-    const rruleField = document.getElementById('rrule_field');
-    const freqSelect = document.getElementById('rrule_freq');
-    const weekdayCheckboxes = document.querySelectorAll('input[name="weekdays[]"]');
-    const recurringToggle = document.getElementById('recurring_toggle');
-
-    function updateRrule() {
-      if (!recurringToggle.checked) {
-        rruleField.value = '';
-        return;
-      }
-
-      const freq = freqSelect.value;
-      let rrule = 'FREQ=' + freq;
-
-      if (freq === 'WEEKLY') {
-        const selectedDays = Array.from(weekdayCheckboxes)
-          .filter(cb => cb.checked)
-          .map(cb => cb.value);
-        if (selectedDays.length > 0) {
-          rrule += ';BYDAY=' + selectedDays.join(',');
-        }
-      }
-
-      rruleField.value = rrule;
-    }
-
-    freqSelect.addEventListener('change', updateRrule);
-    weekdayCheckboxes.forEach(cb => cb.addEventListener('change', updateRrule));
-    recurringToggle.addEventListener('change', updateRrule);
-
-    form.addEventListener('submit', function() {
-      updateRrule();
-    });
-
-    // Initialize rrule from existing value
-    if (rruleField.value) {
-      const parts = rruleField.value.split(';');
-      parts.forEach(function(part) {
-        const [key, value] = part.split('=');
-        if (key === 'FREQ') {
-          freqSelect.value = value;
-        } else if (key === 'BYDAY') {
-          const days = value.split(',');
-          weekdayCheckboxes.forEach(function(cb) {
-            cb.checked = days.includes(cb.value);
-          });
-        }
-      });
-    }
-  });
-</script>

@@ -9,7 +9,7 @@ class AvailabilityBlocksController < ApplicationController
     @end_of_week = @start_of_week + 6.days
 
     @weekly_blocks = @availability_blocks.for_date_range(@start_of_week.beginning_of_day, @end_of_week.end_of_day)
-    @practitioners = current_account.users.joins(:memberships).where(memberships: { role: [:owner, :admin, :practitioner] }).distinct
+    @practitioners = User.practitioners(current_account)
   end
 
   def new
@@ -67,7 +67,7 @@ class AvailabilityBlocksController < ApplicationController
   end
 
   def available_practitioners
-    current_account.users.joins(:memberships).where(memberships: { role: [:owner, :admin, :practitioner] }).distinct.order(:email_address)
+    User.practitioners(current_account).order(:email_address)
   end
 
   def availability_block_params

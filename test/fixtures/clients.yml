@@ -1,0 +1,29 @@
+one:
+  account: one
+  calendar_identifier: C-ABC123
+  status: active
+  first_name: John
+  last_name: Doe
+  email: john.doe@example.com
+
+two:
+  account: one
+  calendar_identifier: C-DEF456
+  status: active
+  first_name: Jane
+  last_name: Smith
+  email: jane.smith@example.com
+
+inactive_client:
+  account: one
+  calendar_identifier: C-GHI789
+  status: inactive
+  first_name: Bob
+  last_name: Johnson
+
+client_account_two:
+  account: two
+  calendar_identifier: C-XYZ999
+  status: active
+  first_name: Alice
+  last_name: Williams

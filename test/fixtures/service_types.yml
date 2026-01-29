@@ -1,0 +1,18 @@
+one:
+  account: one
+  name: Individual Therapy
+  category: therapy
+  duration_minutes: 50
+  buffer_before_minutes: 5
+  buffer_after_minutes: 10
+  default_rate_cents: 15000
+  available_for_self_booking: true
+
+type_account_two:
+  account: two
+  name: Individual Therapy
+  category: therapy
+  duration_minutes: 50
+  buffer_before_minutes: 5
+  buffer_after_minutes: 10
+  default_rate_cents: 15000

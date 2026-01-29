@@ -1,0 +1,14 @@
+draft:
+  account: one
+  appointment: completed
+  author: practitioner
+  content: Draft clinical notes
+  status: draft
+
+finalized:
+  account: one
+  appointment: confirmed
+  author: practitioner
+  content: Finalized clinical notes
+  status: finalized
+  finalized_at: <%= 1.day.ago %>

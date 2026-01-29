@@ -2,6 +2,8 @@ class Client < ApplicationRecord
   include AccountScoped
   include SoftDeletable
 
+  CALENDAR_ID_PREFIX = "C-".freeze
+
   encrypts :first_name
   encrypts :last_name
   encrypts :phone_number
@@ -71,7 +73,7 @@ class Client < ApplicationRecord
     return if calendar_identifier.present?
 
     loop do
-      self.calendar_identifier = "C-#{SecureRandom.alphanumeric(6).upcase}"
+      self.calendar_identifier = "#{CALENDAR_ID_PREFIX}#{SecureRandom.alphanumeric(6).upcase}"
       break unless self.class.exists?(account_id: account_id, calendar_identifier: calendar_identifier)
     end
   end

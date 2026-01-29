@@ -81,3 +81,9 @@
     </div>
   </div>
 </div>
+
+<div class="card" style="margin-top: 1.5rem;">
+  <% cache ["dashboard_calendar", @calendar_month.to_date, @selected_date, current_account.appointments.maximum(:updated_at)] do %>
+    <%= render "calendar" %>
+  <% end %>
+</div>

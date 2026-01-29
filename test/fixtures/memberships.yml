@@ -1,0 +1,19 @@
+practitioner_membership:
+  user: practitioner
+  account: one
+  role: practitioner
+
+admin_membership:
+  user: admin
+  account: one
+  role: admin
+
+staff_membership:
+  user: staff
+  account: one
+  role: staff
+
+practitioner_account_two_membership:
+  user: practitioner_account_two
+  account: two
+  role: practitioner

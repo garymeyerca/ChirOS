@@ -7,3 +7,19 @@ one:
 two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
+
+practitioner:
+  email_address: practitioner@example.com
+  password_digest: <%= password_digest %>
+
+admin:
+  email_address: admin@example.com
+  password_digest: <%= password_digest %>
+
+staff:
+  email_address: staff@example.com
+  password_digest: <%= password_digest %>
+
+practitioner_account_two:
+  email_address: practitioner2@example.com
+  password_digest: <%= password_digest %>

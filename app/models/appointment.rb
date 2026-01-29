@@ -15,6 +15,7 @@ class Appointment < ApplicationRecord
 
   validates :starts_at, presence: true
   validates :ends_at, presence: true
+  validates :cancellation_reason, length: { maximum: 500 }, allow_blank: true
   validate :ends_after_starts
   validate :no_overlapping_appointments, on: :create
 

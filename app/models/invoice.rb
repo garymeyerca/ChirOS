@@ -3,6 +3,8 @@ class Invoice < ApplicationRecord
   include SoftDeletable
   include AASM
 
+  NUMBER_PREFIX = "INV".freeze
+
   encrypts :stripe_invoice_id
 
   STATUSES = %w[draft open paid void].freeze
@@ -70,15 +72,15 @@ class Invoice < ApplicationRecord
 
     year = Time.current.year
     last_invoice = Invoice.unscoped.where(account_id: account_id)
-                          .where("invoice_number LIKE ?", "INV-#{year}-%")
+                          .where("invoice_number LIKE ?", "#{NUMBER_PREFIX}-#{year}-%")
                           .order(created_at: :desc)
                           .first
 
     if last_invoice
       last_number = last_invoice.invoice_number.split("-").last.to_i
-      self.invoice_number = "INV-#{year}-#{(last_number + 1).to_s.rjust(5, '0')}"
+      self.invoice_number = "#{NUMBER_PREFIX}-#{year}-#{(last_number + 1).to_s.rjust(5, '0')}"
     else
-      self.invoice_number = "INV-#{year}-00001"
+      self.invoice_number = "#{NUMBER_PREFIX}-#{year}-00001"
     end
   end
 
