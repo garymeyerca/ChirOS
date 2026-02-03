@@ -9,7 +9,7 @@ class Invoice < ApplicationRecord
 
   STATUSES = %w[draft open paid void].freeze
 
-  belongs_to :client
+  belongs_to :patient
   belongs_to :appointment, optional: true
   has_many :payments, dependent: :destroy
 

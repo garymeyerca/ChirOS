@@ -13,7 +13,7 @@ end
 puts "Created account: #{account.name}"
 
 # Create an owner user
-user = User.find_or_create_by!(email_address: "therapist@example.com") do |u|
+user = User.find_or_create_by!(email_address: "chiropractor@example.com") do |u|
   u.password = "password123"
   u.password_changed_at = Time.current
   u.confirmed_at = Time.current
@@ -31,10 +31,9 @@ ActsAsTenant.current_tenant = account
 
 # Create service types
 service_types = [
-  { name: "Initial Consultation", category: "intake", duration_minutes: 60, default_rate_cents: 20000 },
-  { name: "Individual Therapy", category: "standard", duration_minutes: 50, default_rate_cents: 15000 },
-  { name: "Extended Session", category: "extended", duration_minutes: 80, default_rate_cents: 22500 },
-  { name: "Couples Therapy", category: "standard", duration_minutes: 60, default_rate_cents: 18000, available_for_self_booking: true }
+  { name: "Initial Examination", category: "initial_exam", duration_minutes: 60, default_rate_cents: 15000 },
+  { name: "Chiropractic Adjustment", category: "adjustment", duration_minutes: 15, default_rate_cents: 6500 },
+  { name: "Extended Treatment", category: "extended", duration_minutes: 30, default_rate_cents: 9500, available_for_self_booking: true }
 ]
 
 service_types.each do |attrs|
@@ -44,20 +43,20 @@ service_types.each do |attrs|
 end
 puts "Created #{ServiceType.count} service types"
 
-# Create sample clients
-clients = [
+# Create sample patients
+patients = [
   { first_name: "John", last_name: "Smith", email: "john.smith@example.com", phone_number: "555-0101" },
   { first_name: "Jane", last_name: "Doe", email: "jane.doe@example.com", phone_number: "555-0102" },
   { first_name: "Alex", last_name: "Johnson", email: "alex.j@example.com", phone_number: "555-0103" }
 ]
 
-clients.each do |attrs|
-  Client.find_or_create_by!(email: attrs[:email]) do |c|
-    c.assign_attributes(attrs)
-    c.jurisdiction = "NY"
-    c.status = "active"
+patients.each do |attrs|
+  Patient.find_or_create_by!(email: attrs[:email]) do |p|
+    p.assign_attributes(attrs)
+    p.jurisdiction = "NY"
+    p.status = "active"
   end
 end
-puts "Created #{Client.count} clients"
+puts "Created #{Patient.count} patients"
 
 puts "Seeding complete!"

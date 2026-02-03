@@ -42,7 +42,7 @@ module Public
         if @appointment.pending_approval?
           AppointmentMailer.pending_approval_notification(@appointment).deliver_later
         else
-          AppointmentMailer.booking_confirmed(@appointment).deliver_later if current_client.has_email?
+          AppointmentMailer.booking_confirmed(@appointment).deliver_later if current_patient.has_email?
         end
 
         redirect_to public_booking_confirmation_path(
@@ -58,7 +58,7 @@ module Public
 
     def confirmation
       @appointment = current_account.appointments
-        .where(client: current_client)
+        .where(patient: current_patient)
         .find_by(id: params[:appointment_id])
 
       redirect_to public_booking_path(token: @token) unless @appointment

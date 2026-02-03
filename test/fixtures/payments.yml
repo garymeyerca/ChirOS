@@ -1,6 +1,6 @@
 one:
   account: one
-  client: one
+  patient: one
   invoice: one
   amount_cents: 15000
   status: succeeded
@@ -8,7 +8,7 @@ one:
 
 pending_payment:
   account: one
-  client: one
+  patient: one
   invoice: one
   amount_cents: 5000
   status: pending

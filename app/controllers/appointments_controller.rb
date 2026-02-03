@@ -3,7 +3,7 @@ class AppointmentsController < ApplicationController
 
   def index
     @appointments = current_account.appointments
-                      .includes(:client, :service_type, :user)
+                      .includes(:patient, :service_type, :user)
                       .order(:starts_at)
     authorize Appointment
 
@@ -13,7 +13,7 @@ class AppointmentsController < ApplicationController
   def pending_approval
     @appointments = current_account.appointments
                       .pending_approval
-                      .includes(:client, :service_type, :user)
+                      .includes(:patient, :service_type, :user)
                       .order(:starts_at)
     authorize Appointment
   end
@@ -92,7 +92,7 @@ class AppointmentsController < ApplicationController
     @appointment.approve!(Current.user)
 
     # Send confirmation to client
-    if @appointment.client.has_email?
+    if @appointment.patient.has_email?
       AppointmentMailer.booking_confirmed(@appointment).deliver_later
     end
 
@@ -113,7 +113,7 @@ class AppointmentsController < ApplicationController
 
   def appointment_params
     params.require(:appointment).permit(
-      :user_id, :client_id, :service_type_id,
+      :user_id, :patient_id, :service_type_id,
       :starts_at, :ends_at, :internal_notes
     )
   end

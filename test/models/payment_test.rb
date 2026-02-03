@@ -4,7 +4,7 @@ class PaymentTest < ActiveSupport::TestCase
   def setup
     @payment = payments(:one)
     @account = accounts(:one)
-    @client = clients(:one)
+    @patient = patients(:one)
     @invoice = invoices(:one)
   end
 
@@ -37,7 +37,7 @@ class PaymentTest < ActiveSupport::TestCase
   test "generates receipt_number on create" do
     payment = Payment.new(
       account: @account,
-      client: @client,
+      patient: @patient,
       invoice: @invoice,
       amount_cents: 10000,
       status: "pending"
@@ -52,7 +52,7 @@ class PaymentTest < ActiveSupport::TestCase
     existing_receipt = @payment.receipt_number
     payment2 = Payment.new(
       account: @account,
-      client: @client,
+      patient: @patient,
       invoice: @invoice,
       amount_cents: 5000,
       status: "pending",

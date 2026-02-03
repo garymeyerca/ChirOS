@@ -4,7 +4,7 @@ class StripeCustomer < ApplicationRecord
   encrypts :stripe_customer_id
   encrypts :default_payment_method_id
 
-  belongs_to :client
+  belongs_to :patient
 
-  validates :client_id, uniqueness: { scope: :account_id }
+  validates :patient_id, uniqueness: { scope: :account_id }
 end

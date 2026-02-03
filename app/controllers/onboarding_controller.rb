@@ -70,35 +70,35 @@ class OnboardingController < ApplicationController
 
   def update_services_review
     mark_step_complete("services_review")
-    redirect_to first_client_onboarding_path
+    redirect_to first_patient_onboarding_path
   end
 
   def skip_services_review
     mark_step_complete("services_review")
-    redirect_to first_client_onboarding_path
+    redirect_to first_patient_onboarding_path
   end
 
-  def first_client
-    @step = "first_client"
-    @client = current_account.clients.new
+  def first_patient
+    @step = "first_patient"
+    @patient = current_account.patients.new
   end
 
-  def create_first_client
-    @client = current_account.clients.new(client_params)
+  def create_first_patient
+    @patient = current_account.patients.new(patient_params)
 
-    if @client.save
-      mark_step_complete("first_client")
-      AuditLog.log(action: "client.created", resource: @client)
+    if @patient.save
+      mark_step_complete("first_patient")
+      AuditLog.log(action: "patient.created", resource: @patient)
       complete_onboarding
       redirect_to complete_onboarding_path
     else
-      @step = "first_client"
-      render :first_client, status: :unprocessable_entity
+      @step = "first_patient"
+      render :first_patient, status: :unprocessable_entity
     end
   end
 
-  def skip_first_client
-    mark_step_complete("first_client")
+  def skip_first_patient
+    mark_step_complete("first_patient")
     complete_onboarding
     redirect_to complete_onboarding_path
   end
@@ -145,7 +145,7 @@ class OnboardingController < ApplicationController
     params.require(:account).permit(:jurisdiction, :compliance_profile, :send_appointment_reminders, :send_payment_receipts, :reminder_hours_before)
   end
 
-  def client_params
-    params.require(:client).permit(:first_name, :last_name, :email, :phone_number)
+  def patient_params
+    params.require(:patient).permit(:first_name, :last_name, :email, :phone_number)
   end
 end

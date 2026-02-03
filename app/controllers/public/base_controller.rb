@@ -8,7 +8,7 @@ module Public
     before_action :validate_token
     before_action :set_current_account
 
-    helper_method :current_account, :current_client
+    helper_method :current_account, :current_patient
 
     private
 
@@ -32,8 +32,8 @@ module Public
       @account
     end
 
-    def current_client
-      @booking_token&.client
+    def current_patient
+      @booking_token&.patient
     end
 
     def render_invalid_token

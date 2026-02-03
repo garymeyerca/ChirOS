@@ -4,7 +4,7 @@ class AppointmentWorkflowTest < ActionDispatch::IntegrationTest
   def setup
     @user = users(:practitioner)
     @account = accounts(:one)
-    @client = clients(:one)
+    @patient = patients(:one)
     @service_type = service_types(:one)
 
     sign_in(@user)
@@ -14,7 +14,7 @@ class AppointmentWorkflowTest < ActionDispatch::IntegrationTest
     assert_difference "Appointment.count", 1 do
       post appointments_path, params: {
         appointment: {
-          client_id: @client.id,
+          patient_id: @patient.id,
           service_type_id: @service_type.id,
           user_id: @user.id,
           starts_at: 10.days.from_now,
@@ -59,20 +59,20 @@ class AppointmentWorkflowTest < ActionDispatch::IntegrationTest
   test "practitioner can cancel appointment" do
     appointment = appointments(:scheduled)
     post cancel_appointment_path(appointment), params: {
-      cancellation_reason: "Client requested reschedule"
+      cancellation_reason: "Patient requested reschedule"
     }
 
     assert_redirected_to appointments_path
     appointment.reload
     assert_equal "cancelled", appointment.status
-    assert_equal "Client requested reschedule", appointment.cancellation_reason
+    assert_equal "Patient requested reschedule", appointment.cancellation_reason
   end
 
   test "appointment workflow from creation to completion" do
     # Create appointment
     post appointments_path, params: {
       appointment: {
-        client_id: @client.id,
+        patient_id: @patient.id,
         service_type_id: @service_type.id,
         user_id: @user.id,
         starts_at: 15.days.from_now,

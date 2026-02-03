@@ -10,7 +10,7 @@ class Payment < ApplicationRecord
   STATUSES = %w[pending processing succeeded failed refunded].freeze
 
   belongs_to :invoice
-  belongs_to :client
+  belongs_to :patient
 
   validates :amount_cents, presence: true, numericality: { greater_than: 0 }
   validates :status, presence: true, inclusion: { in: STATUSES }

@@ -22,9 +22,9 @@ Rails.application.routes.draw do
     get :services_review
     patch :services_review, action: :update_services_review
     post :skip_services_review
-    get :first_client
-    post :first_client, action: :create_first_client
-    post :skip_first_client
+    get :first_patient
+    post :first_patient, action: :create_first_patient
+    post :skip_first_patient
     get :complete
   end
 
@@ -51,8 +51,8 @@ Rails.application.routes.draw do
     end
   end
 
-  # Clients
-  resources :clients do
+  # Patients
+  resources :patients do
     resources :consents, only: [:index, :new, :create]
     resources :booking_tokens, only: [:create, :destroy]
   end

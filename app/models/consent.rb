@@ -4,10 +4,10 @@ class Consent < ApplicationRecord
   encrypts :ip_address
   encrypts :signature_data
 
-  CONSENT_TYPES = %w[treatment telehealth billing hipaa_notice assignment_of_benefits].freeze
+  CONSENT_TYPES = %w[treatment spinal_manipulation xray_imaging telehealth billing hipaa_notice assignment_of_benefits].freeze
   STATUSES = %w[active revoked expired].freeze
 
-  belongs_to :client
+  belongs_to :patient
 
   validates :consent_type, presence: true, inclusion: { in: CONSENT_TYPES }
   validates :status, presence: true, inclusion: { in: STATUSES }

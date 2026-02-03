@@ -36,7 +36,7 @@ class RegistrationsController < ApplicationController
         start_new_session_for(@user)
 
         # Redirect to onboarding
-        redirect_to onboarding_path, notice: "Welcome to TherapyOS! Let's set up your practice."
+        redirect_to onboarding_path, notice: "Welcome to ChirOS! Let's set up your practice."
       else
         render :new, status: :unprocessable_entity
       end
@@ -74,9 +74,9 @@ class RegistrationsController < ApplicationController
   def create_default_service_types(account)
     ActsAsTenant.with_tenant(account) do
       [
-        { name: "Initial Consultation", category: "intake", duration_minutes: 60, default_rate_cents: 20000 },
-        { name: "Individual Therapy", category: "standard", duration_minutes: 50, default_rate_cents: 15000 },
-        { name: "Extended Session", category: "extended", duration_minutes: 80, default_rate_cents: 22500 }
+        { name: "Initial Examination", category: "initial_exam", duration_minutes: 60, default_rate_cents: 15000 },
+        { name: "Chiropractic Adjustment", category: "adjustment", duration_minutes: 15, default_rate_cents: 6500 },
+        { name: "Extended Treatment", category: "extended", duration_minutes: 30, default_rate_cents: 9500 }
       ].each do |attrs|
         ServiceType.create!(attrs)
       end

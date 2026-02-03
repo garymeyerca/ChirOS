@@ -3,10 +3,10 @@ class PaymentMailer < ApplicationMailer
     @payment = payment
     @invoice = payment.invoice
     @account = payment.account
-    @client = payment.client
+    @patient = payment.patient
 
     # PHI Protection: Use calendar identifier and receipt number, not client name
-    @calendar_identifier = @client.calendar_identifier
+    @calendar_identifier = @patient.calendar_identifier
     @receipt_number = payment.receipt_number
     @invoice_number = @invoice.invoice_number
     @amount = payment.amount.format
@@ -14,7 +14,7 @@ class PaymentMailer < ApplicationMailer
     @practice_name = @account.display_name_for_emails
 
     mail(
-      to: @client.email,
+      to: @patient.email,
       from: from_address,
       reply_to: reply_to_address,
       subject: receipt_subject
@@ -24,10 +24,10 @@ class PaymentMailer < ApplicationMailer
   def invoice_notification(invoice, booking_token)
     @invoice = invoice
     @account = invoice.account
-    @client = invoice.client
+    @patient = invoice.patient
     @booking_token = booking_token
 
-    @calendar_identifier = @client.calendar_identifier
+    @calendar_identifier = @patient.calendar_identifier
     @invoice_number = invoice.invoice_number
     @amount = invoice.total.format
     @due_date = invoice.created_at.in_time_zone(@account.timezone).strftime("%B %d, %Y")
@@ -35,7 +35,7 @@ class PaymentMailer < ApplicationMailer
     @payment_url = @booking_token.payment_url(host: default_host, invoice: @invoice)
 
     mail(
-      to: @client.email,
+      to: @patient.email,
       from: from_address,
       reply_to: reply_to_address,
       subject: invoice_subject
@@ -45,7 +45,7 @@ class PaymentMailer < ApplicationMailer
   private
 
   def from_address
-    "noreply@therapyos.app"
+    "noreply@chiros.app"
   end
 
   def reply_to_address
@@ -53,7 +53,7 @@ class PaymentMailer < ApplicationMailer
   end
 
   def default_host
-    "https://#{@account.subdomain}.therapyos.app"
+    "https://#{@account.subdomain}.chiros.app"
   end
 
   # PHI Protection: Subject lines must NOT contain client names or service types

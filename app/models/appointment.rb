@@ -6,7 +6,7 @@ class Appointment < ApplicationRecord
   encrypts :cancellation_reason
 
   belongs_to :user
-  belongs_to :client
+  belongs_to :patient
   belongs_to :service_type
   belongs_to :approved_by, class_name: "User", optional: true
   belongs_to :booking_token, optional: true
@@ -105,7 +105,7 @@ class Appointment < ApplicationRecord
   end
 
   def calendar_title
-    client.calendar_identifier
+    patient.calendar_identifier
   end
 
   def duration_minutes

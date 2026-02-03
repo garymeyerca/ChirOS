@@ -1,6 +1,6 @@
 one:
   account: one
-  calendar_identifier: C-ABC123
+  calendar_identifier: P-ABC123
   status: active
   first_name: John
   last_name: Doe
@@ -8,22 +8,22 @@ one:
 
 two:
   account: one
-  calendar_identifier: C-DEF456
+  calendar_identifier: P-DEF456
   status: active
   first_name: Jane
   last_name: Smith
   email: jane.smith@example.com
 
-inactive_client:
+inactive_patient:
   account: one
-  calendar_identifier: C-GHI789
+  calendar_identifier: P-GHI789
   status: inactive
   first_name: Bob
   last_name: Johnson
 
-client_account_two:
+patient_account_two:
   account: two
-  calendar_identifier: C-XYZ999
+  calendar_identifier: P-XYZ999
   status: active
   first_name: Alice
   last_name: Williams

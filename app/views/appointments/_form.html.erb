@@ -7,8 +7,8 @@
     </div>
     <div class="card-body">
       <div class="form-group">
-        <%= form.label :client_id, class: "form-label" %>
-        <%= form.collection_select :client_id, current_account.clients.active.order(:calendar_identifier), :id, :calendar_identifier, { prompt: "Select a client" }, class: "form-select" %>
+        <%= form.label :patient_id, class: "form-label" %>
+        <%= form.collection_select :patient_id, current_account.patients.active.order(:calendar_identifier), :id, :calendar_identifier, { prompt: "Select a patient" }, class: "form-select" %>
       </div>
 
       <div class="form-group">
@@ -17,8 +17,8 @@
       </div>
 
       <div class="form-group">
-        <%= form.label :user_id, "Therapist", class: "form-label" %>
-        <%= form.collection_select :user_id, current_account.users, :id, :email_address, { prompt: "Select a therapist" }, class: "form-select" %>
+        <%= form.label :user_id, "Chiropractor", class: "form-label" %>
+        <%= form.collection_select :user_id, current_account.users, :id, :email_address, { prompt: "Select a chiropractor" }, class: "form-select" %>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">

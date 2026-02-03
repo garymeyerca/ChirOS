@@ -2,7 +2,7 @@ class InvoicesController < ApplicationController
   before_action :set_invoice, only: [:show, :edit, :update, :destroy, :finalize_invoice, :void_invoice]
 
   def index
-    @invoices = current_account.invoices.includes(:client).order(created_at: :desc)
+    @invoices = current_account.invoices.includes(:patient).order(created_at: :desc)
     authorize Invoice
 
     @invoices = @invoices.where(status: params[:status]) if params[:status].present?
@@ -15,7 +15,7 @@ class InvoicesController < ApplicationController
 
   def new
     @invoice = current_account.invoices.build
-    @invoice.client_id = params[:client_id] if params[:client_id]
+    @invoice.patient_id = params[:patient_id] if params[:patient_id]
     @invoice.appointment_id = params[:appointment_id] if params[:appointment_id]
     authorize @invoice
 
@@ -90,6 +90,6 @@ class InvoicesController < ApplicationController
   end
 
   def invoice_params
-    params.require(:invoice).permit(:client_id, :appointment_id, :subtotal_cents, :tax_cents)
+    params.require(:invoice).permit(:patient_id, :appointment_id, :subtotal_cents, :tax_cents)
   end
 end

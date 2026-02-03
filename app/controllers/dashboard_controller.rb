@@ -3,11 +3,11 @@ class DashboardController < ApplicationController
 
   def show
     @today_appointments = current_account.appointments
-                            .includes(:client, :service_type)
+                            .includes(:patient, :service_type)
                             .today
                             .order(:starts_at)
     @upcoming_appointments = current_account.appointments
-                              .includes(:client, :service_type)
+                              .includes(:patient, :service_type)
                               .upcoming
                               .limit(5)
     @pending_approval_count = current_account.appointments.pending_approval.count

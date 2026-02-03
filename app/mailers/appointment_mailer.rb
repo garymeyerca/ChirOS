@@ -2,17 +2,17 @@ class AppointmentMailer < ApplicationMailer
   def reminder(appointment)
     @appointment = appointment
     @account = appointment.account
-    @client = appointment.client
+    @patient = appointment.patient
 
     # PHI Protection: Use calendar identifier, not client name
-    @calendar_identifier = @client.calendar_identifier
+    @calendar_identifier = @patient.calendar_identifier
     @appointment_date = appointment.starts_at.in_time_zone(@account.timezone).strftime("%A, %B %d, %Y")
     @appointment_time = appointment.starts_at.in_time_zone(@account.timezone).strftime("%l:%M %p").strip
     @duration = appointment.duration_minutes
     @practice_name = @account.display_name_for_emails
 
     mail(
-      to: @client.email,
+      to: @patient.email,
       from: from_address,
       reply_to: reply_to_address,
       subject: appointment_reminder_subject
@@ -22,10 +22,10 @@ class AppointmentMailer < ApplicationMailer
   def pending_approval_notification(appointment)
     @appointment = appointment
     @account = appointment.account
-    @client = appointment.client
+    @patient = appointment.patient
     @practitioner = appointment.user
 
-    @calendar_identifier = @client.calendar_identifier
+    @calendar_identifier = @patient.calendar_identifier
     @appointment_date = appointment.starts_at.in_time_zone(@account.timezone).strftime("%A, %B %d, %Y")
     @appointment_time = appointment.starts_at.in_time_zone(@account.timezone).strftime("%l:%M %p").strip
     @practice_name = @account.display_name_for_emails
@@ -40,16 +40,16 @@ class AppointmentMailer < ApplicationMailer
   def booking_confirmed(appointment)
     @appointment = appointment
     @account = appointment.account
-    @client = appointment.client
+    @patient = appointment.patient
 
-    @calendar_identifier = @client.calendar_identifier
+    @calendar_identifier = @patient.calendar_identifier
     @appointment_date = appointment.starts_at.in_time_zone(@account.timezone).strftime("%A, %B %d, %Y")
     @appointment_time = appointment.starts_at.in_time_zone(@account.timezone).strftime("%l:%M %p").strip
     @duration = appointment.duration_minutes
     @practice_name = @account.display_name_for_emails
 
     mail(
-      to: @client.email,
+      to: @patient.email,
       from: from_address,
       reply_to: reply_to_address,
       subject: booking_confirmed_subject
@@ -59,7 +59,7 @@ class AppointmentMailer < ApplicationMailer
   private
 
   def from_address
-    "noreply@therapyos.app"
+    "noreply@chiros.app"
   end
 
   def reply_to_address

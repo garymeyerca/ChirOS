@@ -25,7 +25,7 @@
           <td><%= service.duration_minutes %> min</td>
           <td><%= number_to_currency(service.default_rate_cents / 100.0) %></td>
           <td>
-            <span class="badge badge-<%= service.category == 'standard' ? 'sage' : (service.category == 'intake' ? 'terracotta' : 'lavender') %>">
+            <span class="badge badge-<%= service.category == 'adjustment' ? 'sage' : (service.category == 'initial_exam' ? 'terracotta' : 'lavender') %>">
               <%= service.category.humanize %>
             </span>
           </td>

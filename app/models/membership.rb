@@ -2,18 +2,11 @@ class Membership < ApplicationRecord
   ROLES = %w[owner admin practitioner staff billing].freeze
 
   LICENSE_TYPES = %w[
-    LCSW
-    LMFT
-    LPC
-    LPCC
-    PhD
-    PsyD
-    LMHC
-    LCPC
-    LSW
-    MSW
-    MD
-    NP
+    DC
+    DACBSP
+    DABCO
+    CCSP
+    CCEP
     Other
   ].freeze
 

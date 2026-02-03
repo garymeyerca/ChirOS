@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html class="h-full">
   <head>
-    <title><%= content_for(:title) || "TherapyOS" %></title>
+    <title><%= content_for(:title) || "ChirOS" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="TherapyOS">
+    <meta name="application-name" content="ChirOS">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -34,7 +34,7 @@
               <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
               <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
             </svg>
-            <span>TherapyOS</span>
+            <span>ChirOS</span>
           <% end %>
           <button type="button" class="mobile-menu-btn" data-action="click->mobile-menu#toggle" aria-label="Open menu">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -58,7 +58,7 @@
                 <path d="M20 8C20 8 12 14 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 14 20 8 20 8Z" fill="currentColor" opacity="0.15"/>
                 <path d="M20 12C20 12 15 16 15 21C15 23.7614 17.2386 26 20 26C22.7614 26 25 23.7614 25 21C25 16 20 12 20 12Z" fill="currentColor"/>
               </svg>
-              <span class="sidebar-name">TherapyOS</span>
+              <span class="sidebar-name">ChirOS</span>
             <% end %>
           </div>
 
@@ -77,11 +77,11 @@
                 </svg>
                 Appointments
               <% end %>
-              <%= link_to clients_path, class: "nav-item #{request.path.start_with?('/clients') ? 'active' : ''}" do %>
+              <%= link_to patients_path, class: "nav-item #{request.path.start_with?('/patients') ? 'active' : ''}" do %>
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
                 </svg>
-                Clients
+                Patients
               <% end %>
             </div>
 

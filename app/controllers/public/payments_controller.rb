@@ -35,7 +35,7 @@ module Public
 
     def set_invoice
       @invoice = current_account.invoices
-        .where(client: current_client)
+        .where(patient: current_patient)
         .find_by(id: params[:invoice_id])
 
       render "public/invoice_not_found", status: :not_found unless @invoice

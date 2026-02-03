@@ -4,7 +4,7 @@ class PaymentIntentCreator
   def initialize(invoice:, booking_token: nil)
     @invoice = invoice
     @booking_token = booking_token
-    @client = invoice.client
+    @patient = invoice.patient
     @account = invoice.account
   end
 
@@ -33,21 +33,21 @@ class PaymentIntentCreator
   private
 
   def find_or_create_stripe_customer
-    existing = @account.stripe_customers.find_by(client: @client)
+    existing = @account.stripe_customers.find_by(patient: @patient)
     return existing if existing&.stripe_customer_id.present?
 
     stripe_customer = Stripe::Customer.create(
-      email: @client.email,
-      name: @client.calendar_identifier, # Use identifier, not real name for PHI protection
+      email: @patient.email,
+      name: @patient.calendar_identifier, # Use identifier, not real name for PHI protection
       metadata: {
         account_id: @account.id,
-        client_id: @client.id,
-        calendar_identifier: @client.calendar_identifier
+        patient_id: @patient.id,
+        calendar_identifier: @patient.calendar_identifier
       }
     )
 
     @account.stripe_customers.create!(
-      client: @client,
+      patient: @patient,
       stripe_customer_id: stripe_customer.id
     )
   end
@@ -61,10 +61,10 @@ class PaymentIntentCreator
         invoice_id: @invoice.id,
         invoice_number: @invoice.invoice_number,
         account_id: @account.id,
-        client_id: @client.id
+        patient_id: @patient.id
       },
       description: "Invoice #{@invoice.invoice_number}",
-      receipt_email: @client.email,
+      receipt_email: @patient.email,
       automatic_payment_methods: { enabled: true }
     )
   end
@@ -72,7 +72,7 @@ class PaymentIntentCreator
   def create_payment_record(payment_intent)
     @account.payments.create!(
       invoice: @invoice,
-      client: @client,
+      patient: @patient,
       amount_cents: @invoice.total_cents,
       status: "pending",
       stripe_payment_intent_id: payment_intent.id

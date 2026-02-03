@@ -1,7 +1,7 @@
 class ServiceType < ApplicationRecord
   include AccountScoped
 
-  CATEGORIES = %w[intake standard extended group].freeze
+  CATEGORIES = %w[initial_exam adjustment extended rehabilitation consultation].freeze
 
   has_many :availability_blocks, dependent: :nullify
   has_many :appointments, dependent: :restrict_with_error

@@ -1,8 +1,8 @@
 <div class="page-header">
-  <h1 class="page-title">Client: <%= @client.calendar_identifier %></h1>
+  <h1 class="page-title">Patient: <%= @patient.calendar_identifier %></h1>
   <div style="display: flex; gap: 0.75rem;">
-    <%= link_to "Edit", edit_client_path(@client), class: "btn btn-secondary" %>
-    <%= link_to new_appointment_path(client_id: @client.id), class: "btn btn-primary" do %>
+    <%= link_to "Edit", edit_patient_path(@patient), class: "btn btn-secondary" %>
+    <%= link_to new_appointment_path(patient_id: @patient.id), class: "btn btn-primary" do %>
       New Appointment
     <% end %>
   </div>
@@ -10,23 +10,23 @@
 
 <div class="card" style="margin-bottom: 1.5rem;">
   <div class="card-header">
-    <h3 class="card-title">Client Information</h3>
+    <h3 class="card-title">Patient Information</h3>
   </div>
   <div class="card-body">
     <dl style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
       <dt style="font-weight: 500; color: var(--color-text);">Full Name</dt>
-      <dd style="color: var(--color-text-muted);"><%= @client.full_name.presence || "—" %></dd>
+      <dd style="color: var(--color-text-muted);"><%= @patient.full_name.presence || "—" %></dd>
 
       <dt style="font-weight: 500; color: var(--color-text);">Email</dt>
-      <dd style="color: var(--color-text-muted);"><%= @client.email.presence || "—" %></dd>
+      <dd style="color: var(--color-text-muted);"><%= @patient.email.presence || "—" %></dd>
 
       <dt style="font-weight: 500; color: var(--color-text);">Phone</dt>
-      <dd style="color: var(--color-text-muted);"><%= @client.phone_number.presence || "—" %></dd>
+      <dd style="color: var(--color-text-muted);"><%= @patient.phone_number.presence || "—" %></dd>
 
       <dt style="font-weight: 500; color: var(--color-text);">Status</dt>
       <dd>
-        <span class="badge <%= @client.active? ? 'badge-sage' : 'badge-neutral' %>">
-          <%= @client.status.humanize %>
+        <span class="badge <%= @patient.active? ? 'badge-sage' : 'badge-neutral' %>">
+          <%= @patient.status.humanize %>
         </span>
       </dd>
     </dl>
@@ -39,7 +39,7 @@
     <h3 class="card-title">Self-Booking Link</h3>
   </div>
   <div class="card-body">
-    <% active_token = @client.active_booking_token %>
+    <% active_token = @patient.active_booking_token %>
     <% if active_token %>
       <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
         <input type="text" value="<%= active_token.booking_url(host: request.base_url) %>" readonly class="form-input" style="flex: 1;" id="booking-link">
@@ -56,13 +56,13 @@
         <% end %>
       </p>
       <div style="margin-top: 0.75rem;">
-        <%= button_to "Deactivate Link", client_booking_token_path(@client, active_token), method: :delete, class: "btn btn-secondary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem;", data: { confirm: "Are you sure? This will prevent the client from using this link." } %>
+        <%= button_to "Deactivate Link", patient_booking_token_path(@patient, active_token), method: :delete, class: "btn btn-secondary", style: "padding: 0.375rem 0.75rem; font-size: 0.875rem;", data: { confirm: "Are you sure? This will prevent the patient from using this link." } %>
       </div>
     <% else %>
       <p style="color: var(--color-text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
-        Create a booking link to allow this client to self-schedule appointments.
+        Create a booking link to allow this patient to self-schedule appointments.
       </p>
-      <%= button_to "Create Booking Link", client_booking_tokens_path(@client), method: :post, class: "btn btn-primary" %>
+      <%= button_to "Create Booking Link", patient_booking_tokens_path(@patient), method: :post, class: "btn btn-primary" %>
     <% end %>
   </div>
 </div>
@@ -71,7 +71,7 @@
 <div class="card" style="margin-bottom: 1.5rem;">
   <div class="card-header">
     <h3 class="card-title">Consents</h3>
-    <%= link_to "Add Consent", new_client_consent_path(@client), class: "link" %>
+    <%= link_to "Add Consent", new_patient_consent_path(@patient), class: "link" %>
   </div>
   <div class="card-body">
     <% if @consents.any? %>
@@ -122,4 +122,4 @@
   </div>
 </div>
 
-<%= link_to "Back to Clients", clients_path, class: "link" %>
+<%= link_to "Back to Patients", patients_path, class: "link" %>

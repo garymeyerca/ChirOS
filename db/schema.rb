@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_03_191832) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,10 +46,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.uuid "approved_by_id"
     t.uuid "booking_token_id"
     t.string "cancellation_reason"
-    t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.datetime "ends_at", null: false
     t.text "internal_notes"
+    t.uuid "patient_id", null: false
     t.datetime "reminder_sent_at"
     t.string "reminder_token"
     t.boolean "requires_approval", default: false
@@ -63,8 +63,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.index ["account_id"], name: "index_appointments_on_account_id"
     t.index ["approved_by_id"], name: "index_appointments_on_approved_by_id"
     t.index ["booking_token_id"], name: "index_appointments_on_booking_token_id"
-    t.index ["client_id", "starts_at"], name: "index_appointments_on_client_id_and_starts_at"
-    t.index ["client_id"], name: "index_appointments_on_client_id"
+    t.index ["patient_id", "starts_at"], name: "index_appointments_on_patient_id_and_starts_at"
+    t.index ["patient_id"], name: "index_appointments_on_patient_id"
     t.index ["reminder_token"], name: "index_appointments_on_reminder_token", unique: true, where: "(reminder_token IS NOT NULL)"
     t.index ["requires_approval"], name: "index_appointments_on_requires_approval", where: "(requires_approval = true)"
     t.index ["service_type_id"], name: "index_appointments_on_service_type_id"
@@ -110,10 +110,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
   create_table "booking_tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.boolean "active", default: true, null: false
-    t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.datetime "expires_at"
     t.integer "max_uses"
+    t.uuid "patient_id", null: false
     t.string "purpose", default: "booking", null: false
     t.string "token", null: false
     t.datetime "updated_at", null: false
@@ -121,34 +121,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.index ["account_id", "purpose"], name: "index_booking_tokens_on_account_id_and_purpose"
     t.index ["account_id"], name: "index_booking_tokens_on_account_id"
     t.index ["active"], name: "index_booking_tokens_on_active"
-    t.index ["client_id"], name: "index_booking_tokens_on_client_id"
     t.index ["expires_at"], name: "index_booking_tokens_on_expires_at"
+    t.index ["patient_id"], name: "index_booking_tokens_on_patient_id"
     t.index ["token"], name: "index_booking_tokens_on_token", unique: true
-  end
-
-  create_table "clients", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "account_id", null: false
-    t.text "address"
-    t.string "calendar_identifier", null: false
-    t.datetime "created_at", null: false
-    t.date "date_of_birth"
-    t.datetime "deleted_at"
-    t.string "email"
-    t.string "emergency_contact_name"
-    t.string "emergency_contact_phone"
-    t.string "emergency_contact_relationship"
-    t.string "first_name"
-    t.string "jurisdiction"
-    t.string "last_name"
-    t.string "phone_number"
-    t.datetime "retention_until"
-    t.string "status", default: "active", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id", "calendar_identifier"], name: "index_clients_on_account_id_and_calendar_identifier", unique: true
-    t.index ["account_id", "email"], name: "index_clients_on_account_id_and_email"
-    t.index ["account_id"], name: "index_clients_on_account_id"
-    t.index ["deleted_at"], name: "index_clients_on_deleted_at"
-    t.index ["status"], name: "index_clients_on_status"
   end
 
   create_table "clinical_notes", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -177,30 +152,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
 
   create_table "consents", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
-    t.uuid "client_id", null: false
     t.string "consent_type", null: false
     t.datetime "created_at", null: false
     t.string "document_version"
     t.datetime "expires_at"
     t.datetime "granted_at", null: false
     t.string "ip_address"
+    t.uuid "patient_id", null: false
     t.datetime "revoked_at"
     t.text "signature_data"
     t.string "status", default: "active", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_consents_on_account_id"
-    t.index ["client_id", "consent_type"], name: "index_consents_on_client_id_and_consent_type"
-    t.index ["client_id"], name: "index_consents_on_client_id"
+    t.index ["patient_id", "consent_type"], name: "index_consents_on_patient_id_and_consent_type"
+    t.index ["patient_id"], name: "index_consents_on_patient_id"
     t.index ["status"], name: "index_consents_on_status"
   end
 
   create_table "invoices", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.uuid "appointment_id"
-    t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.datetime "deleted_at"
     t.string "invoice_number", null: false
+    t.uuid "patient_id", null: false
     t.datetime "retention_until"
     t.string "status", default: "draft", null: false
     t.string "stripe_invoice_id"
@@ -211,9 +186,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.index ["account_id", "invoice_number"], name: "index_invoices_on_account_id_and_invoice_number", unique: true
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["appointment_id"], name: "index_invoices_on_appointment_id"
-    t.index ["client_id", "status"], name: "index_invoices_on_client_and_status"
-    t.index ["client_id"], name: "index_invoices_on_client_id"
     t.index ["deleted_at"], name: "index_invoices_on_deleted_at"
+    t.index ["patient_id", "status"], name: "index_invoices_on_client_and_status"
+    t.index ["patient_id"], name: "index_invoices_on_patient_id"
     t.index ["status"], name: "index_invoices_on_status"
   end
 
@@ -262,13 +237,38 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.index ["status"], name: "index_onboarding_steps_on_status"
   end
 
+  create_table "patients", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.text "address"
+    t.string "calendar_identifier", null: false
+    t.datetime "created_at", null: false
+    t.date "date_of_birth"
+    t.datetime "deleted_at"
+    t.string "email"
+    t.string "emergency_contact_name"
+    t.string "emergency_contact_phone"
+    t.string "emergency_contact_relationship"
+    t.string "first_name"
+    t.string "jurisdiction"
+    t.string "last_name"
+    t.string "phone_number"
+    t.datetime "retention_until"
+    t.string "status", default: "active", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "calendar_identifier"], name: "index_patients_on_account_id_and_calendar_identifier", unique: true
+    t.index ["account_id", "email"], name: "index_patients_on_account_id_and_email"
+    t.index ["account_id"], name: "index_patients_on_account_id"
+    t.index ["deleted_at"], name: "index_patients_on_deleted_at"
+    t.index ["status"], name: "index_patients_on_status"
+  end
+
   create_table "payments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.integer "amount_cents", null: false
-    t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.uuid "invoice_id", null: false
     t.string "last_four"
+    t.uuid "patient_id", null: false
     t.string "receipt_number"
     t.datetime "receipt_sent_at"
     t.string "status", default: "pending", null: false
@@ -276,9 +276,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
     t.string "stripe_payment_intent_id"
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_payments_on_account_id"
-    t.index ["client_id"], name: "index_payments_on_client_id"
     t.index ["invoice_id", "status"], name: "index_payments_on_invoice_and_status"
     t.index ["invoice_id"], name: "index_payments_on_invoice_id"
+    t.index ["patient_id"], name: "index_payments_on_patient_id"
     t.index ["receipt_number"], name: "index_payments_on_receipt_number", unique: true, where: "(receipt_number IS NOT NULL)"
     t.index ["status"], name: "index_payments_on_status"
   end
@@ -312,14 +312,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
 
   create_table "stripe_customers", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
-    t.uuid "client_id", null: false
     t.datetime "created_at", null: false
     t.string "default_payment_method_id"
+    t.uuid "patient_id", null: false
     t.string "stripe_customer_id"
     t.datetime "updated_at", null: false
-    t.index ["account_id", "client_id"], name: "index_stripe_customers_on_account_id_and_client_id", unique: true
+    t.index ["account_id", "patient_id"], name: "index_stripe_customers_on_account_id_and_patient_id", unique: true
     t.index ["account_id"], name: "index_stripe_customers_on_account_id"
-    t.index ["client_id"], name: "index_stripe_customers_on_client_id"
+    t.index ["patient_id"], name: "index_stripe_customers_on_patient_id"
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -348,7 +348,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
 
   add_foreign_key "appointments", "accounts"
   add_foreign_key "appointments", "booking_tokens"
-  add_foreign_key "appointments", "clients"
+  add_foreign_key "appointments", "patients"
   add_foreign_key "appointments", "service_types"
   add_foreign_key "appointments", "users"
   add_foreign_key "appointments", "users", column: "approved_by_id"
@@ -358,28 +358,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_29_132043) do
   add_foreign_key "availability_blocks", "service_types"
   add_foreign_key "availability_blocks", "users"
   add_foreign_key "booking_tokens", "accounts"
-  add_foreign_key "booking_tokens", "clients"
-  add_foreign_key "clients", "accounts"
+  add_foreign_key "booking_tokens", "patients"
   add_foreign_key "clinical_notes", "accounts"
   add_foreign_key "clinical_notes", "appointments"
   add_foreign_key "clinical_notes", "users", column: "author_id"
   add_foreign_key "consents", "accounts"
-  add_foreign_key "consents", "clients"
+  add_foreign_key "consents", "patients"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "appointments"
-  add_foreign_key "invoices", "clients"
+  add_foreign_key "invoices", "patients"
   add_foreign_key "memberships", "accounts"
   add_foreign_key "memberships", "users"
   add_foreign_key "note_amendments", "accounts"
   add_foreign_key "note_amendments", "clinical_notes"
   add_foreign_key "note_amendments", "users", column: "author_id"
   add_foreign_key "onboarding_steps", "accounts"
+  add_foreign_key "patients", "accounts"
   add_foreign_key "payments", "accounts"
-  add_foreign_key "payments", "clients"
   add_foreign_key "payments", "invoices"
+  add_foreign_key "payments", "patients"
   add_foreign_key "service_types", "accounts"
   add_foreign_key "sessions", "users"
   add_foreign_key "stripe_customers", "accounts"
-  add_foreign_key "stripe_customers", "clients"
+  add_foreign_key "stripe_customers", "patients"
   add_foreign_key "webhook_events", "accounts"
 end

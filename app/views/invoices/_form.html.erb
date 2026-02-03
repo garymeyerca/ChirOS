@@ -7,13 +7,13 @@
     </div>
     <div class="card-body">
       <div class="form-group">
-        <%= form.label :client_id, class: "form-label" %>
-        <%= form.collection_select :client_id, current_account.clients.order(:calendar_identifier), :id, :calendar_identifier, { prompt: "Select a client" }, class: "form-select" %>
+        <%= form.label :patient_id, class: "form-label" %>
+        <%= form.collection_select :patient_id, current_account.patients.order(:calendar_identifier), :id, :calendar_identifier, { prompt: "Select a patient" }, class: "form-select" %>
       </div>
 
       <div class="form-group">
         <%= form.label :appointment_id, class: "form-label" %>
-        <%= form.collection_select :appointment_id, current_account.appointments.completed.includes(:client).order(starts_at: :desc), :id, :invoice_display_name, { prompt: "Select an appointment (optional)", include_blank: true }, class: "form-select" %>
+        <%= form.collection_select :appointment_id, current_account.appointments.completed.includes(:patient).order(starts_at: :desc), :id, :invoice_display_name, { prompt: "Select an appointment (optional)", include_blank: true }, class: "form-select" %>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">

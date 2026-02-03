@@ -8,7 +8,7 @@ class Account < ApplicationRecord
   has_many :users, through: :memberships
   has_many :service_types, dependent: :destroy
   has_many :availability_blocks, dependent: :destroy
-  has_many :clients, dependent: :destroy
+  has_many :patients, dependent: :destroy
   has_many :appointments, dependent: :destroy
   has_many :consents, dependent: :destroy
   has_many :clinical_notes, dependent: :destroy

@@ -7,7 +7,7 @@ class OnboardingStep < ApplicationRecord
     practice_details
     compliance_profile
     services_review
-    first_client
+    first_patient
     complete
   ].freeze
 

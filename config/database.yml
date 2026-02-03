@@ -22,7 +22,7 @@ default: &default
 
 development:
   <<: *default
-  database: therapy_os_development
+  database: chir_os_development
   host: localhost
   port: 5432
   username: postgres
@@ -42,7 +42,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: therapy_os_test
+  database: chir_os_test
   host: localhost
   port: 5432
   username: postgres
@@ -77,18 +77,18 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: therapy_os_production
-    username: therapy_os
-    password: <%= ENV["THERAPY_OS_DATABASE_PASSWORD"] %>
+    database: chir_os_production
+    username: chir_os
+    password: <%= ENV["CHIR_OS_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
-    database: therapy_os_production_cache
+    database: chir_os_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: therapy_os_production_queue
+    database: chir_os_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: therapy_os_production_cable
+    database: chir_os_production_cable
     migrations_paths: db/cable_migrate

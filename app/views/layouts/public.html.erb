@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title) || "#{@account&.display_name_for_emails || 'TherapyOS'}" %></title>
+    <title><%= content_for(:title) || "#{@account&.display_name_for_emails || 'ChirOS'}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="robots" content="noindex, nofollow">
@@ -483,7 +483,7 @@
   <body>
     <div class="public-container">
       <header class="public-header">
-        <div class="practice-name"><%= @account&.display_name_for_emails || "TherapyOS" %></div>
+        <div class="practice-name"><%= @account&.display_name_for_emails || "ChirOS" %></div>
       </header>
 
       <main class="public-main">
@@ -501,7 +501,7 @@
       </main>
 
       <footer class="public-footer">
-        Powered by <a href="https://therapyos.app">TherapyOS</a>
+        Powered by <a href="https://chiros.app">ChirOS</a>
       </footer>
     </div>
   </body>

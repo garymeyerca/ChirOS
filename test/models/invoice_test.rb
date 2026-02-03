@@ -4,7 +4,7 @@ class InvoiceTest < ActiveSupport::TestCase
   def setup
     @invoice = invoices(:one)
     @account = accounts(:one)
-    @client = clients(:one)
+    @patient = patients(:one)
   end
 
   test "generates invoice_number on create" do
@@ -12,7 +12,7 @@ class InvoiceTest < ActiveSupport::TestCase
     Invoice.where(account: @account).delete_all
     invoice = Invoice.new(
       account: @account,
-      client: @client,
+      patient: @patient,
       subtotal_cents: 10000,
       tax_cents: 0
     )
@@ -27,7 +27,7 @@ class InvoiceTest < ActiveSupport::TestCase
     Invoice.where(account: @account).delete_all
     invoice = Invoice.create!(
       account: @account,
-      client: @client,
+      patient: @patient,
       subtotal_cents: 10000,
       tax_cents: 0
     )
@@ -50,7 +50,7 @@ class InvoiceTest < ActiveSupport::TestCase
     Invoice.where(account: @account).delete_all
     invoice = Invoice.new(
       account: @account,
-      client: @client,
+      patient: @patient,
       subtotal_cents: 10000,
       tax_cents: 500
     )
@@ -68,7 +68,7 @@ class InvoiceTest < ActiveSupport::TestCase
     @invoice.payments.destroy_all
     @invoice.payments.create!(
       account: @account,
-      client: @client,
+      patient: @patient,
       amount_cents: 10000,
       status: "succeeded"
     )
@@ -80,7 +80,7 @@ class InvoiceTest < ActiveSupport::TestCase
     @invoice.payments.destroy_all
     @invoice.payments.create!(
       account: @account,
-      client: @client,
+      patient: @patient,
       amount_cents: 5000,
       status: "succeeded"
     )

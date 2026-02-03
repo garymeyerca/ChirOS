@@ -1,8 +1,8 @@
-class Client < ApplicationRecord
+class Patient < ApplicationRecord
   include AccountScoped
   include SoftDeletable
 
-  CALENDAR_ID_PREFIX = "C-".freeze
+  CALENDAR_ID_PREFIX = "P-".freeze
 
   encrypts :first_name
   encrypts :last_name

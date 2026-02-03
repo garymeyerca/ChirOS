@@ -1,23 +1,23 @@
-# TherapyOS
+# ChirOS
 
-**Practice management for therapists who care.**
+**Practice management for chiropractors who care.**
 
-TherapyOS is a therapist-first practice management application built with privacy and compliance at its foundation. It handles scheduling, client management, clinical notes, and billing while enforcing HIPAA/PIPEDA compliance at the code level.
+ChirOS is a chiropractor-first practice management application built with privacy and compliance at its foundation. It handles scheduling, patient management, treatment notes, and billing while enforcing HIPAA/PIPEDA compliance at the code level.
 
 ## Features
 
 ### Scheduling
-- **Service Types**: Define intake, standard, and extended session types with custom durations and rates
-- **Availability Management**: Set recurring availability patterns with buffer times between sessions
+- **Service Types**: Define initial exam, adjustment, extended treatment, and consultation types with custom durations and rates
+- **Availability Management**: Set recurring availability patterns with buffer times between appointments
 - **Appointment Workflow**: State machine-driven appointments (scheduled → confirmed → in_progress → completed)
-- **Privacy-First Calendar**: Client identifiers (C-XXXX) shown instead of names for visual privacy
+- **Privacy-First Calendar**: Patient identifiers (P-XXXX) shown instead of names for visual privacy
 
-### Client Management
+### Patient Management
 - **Encrypted PHI**: All personally identifiable health information encrypted at rest using Rails ActiveRecord Encryption
 - **Consent Tracking**: Digital consent forms with version tracking and expiration management
 - **Soft Deletion**: 7-year retention policy for compliance with healthcare regulations
 
-### Clinical Notes
+### Treatment Notes
 - **Immutable Records**: Finalized notes cannot be modified - only amended
 - **Amendment Trail**: Complete audit trail of all changes to clinical documentation
 - **Content Integrity**: SHA-256 hashing ensures document integrity
@@ -60,8 +60,8 @@ TherapyOS is a therapist-first practice management application built with privac
 
 ```bash
 # Clone the repository
-git clone https://github.com/garymeyerca/therapyos.git
-cd therapyos
+git clone https://github.com/garymeyerca/chiros.git
+cd chiros
 
 # Install dependencies
 bundle install
@@ -74,7 +74,7 @@ bin/rails server
 ```
 
 ### Default Credentials (Development)
-- **Email**: therapist@example.com
+- **Email**: chiropractor@example.com
 - **Password**: password123
 
 ## Architecture
@@ -101,7 +101,7 @@ app/
 ├── controllers/
 │   ├── application_controller.rb    # Multi-tenancy, auth, audit
 │   ├── appointments_controller.rb   # Scheduling workflow
-│   ├── clients_controller.rb        # Client CRUD with PHI handling
+│   ├── patients_controller.rb       # Patient CRUD with PHI handling
 │   ├── clinical_notes_controller.rb # Immutable note management
 │   └── invoices_controller.rb       # Billing operations
 ├── models/
@@ -110,7 +110,7 @@ app/
 │   │   └── soft_deletable.rb        # Retention-aware soft delete
 │   ├── account.rb                   # Practice/tenant
 │   ├── appointment.rb               # AASM state machine
-│   ├── client.rb                    # Encrypted PHI fields
+│   ├── patient.rb                   # Encrypted PHI fields
 │   ├── clinical_note.rb             # Immutability enforcement
 │   └── audit_log.rb                 # Append-only logging
 ├── policies/                        # Pundit authorization
@@ -129,7 +129,7 @@ app/
 The application features an "Organic Calm with Editorial Sophistication" aesthetic:
 - **Typography**: Fraunces (display) + Source Sans 3 (body)
 - **Color Palette**: Sage greens, warm creams, terracotta accents
-- **Philosophy**: Calming, professional design that resonates with mental health professionals
+- **Philosophy**: Calming, professional design that resonates with healthcare professionals
 
 ## License
 

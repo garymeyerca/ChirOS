@@ -36,7 +36,7 @@
       <dt style="font-weight: 500; color: var(--color-text);">Service Type</dt>
       <dd style="color: var(--color-text-muted);"><%= @appointment.service_type.name %></dd>
 
-      <dt style="font-weight: 500; color: var(--color-text);">Therapist</dt>
+      <dt style="font-weight: 500; color: var(--color-text);">Chiropractor</dt>
       <dd style="color: var(--color-text-muted);"><%= @appointment.user.email_address %></dd>
 
       <% if @appointment.cancellation_reason.present? %>
@@ -73,7 +73,7 @@
 <div style="display: flex; justify-content: space-between; align-items: center;">
   <%= link_to "Back to Appointments", appointments_path, class: "link" %>
   <% if @appointment.completed? && @appointment.invoice.nil? %>
-    <%= link_to new_invoice_path(appointment_id: @appointment.id, client_id: @appointment.client_id), class: "btn btn-primary", style: "background: var(--color-sage);" do %>
+    <%= link_to new_invoice_path(appointment_id: @appointment.id, patient_id: @appointment.patient_id), class: "btn btn-primary", style: "background: var(--color-sage);" do %>
       Create Invoice
     <% end %>
   <% end %>

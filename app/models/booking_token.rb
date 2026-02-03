@@ -3,7 +3,7 @@ class BookingToken < ApplicationRecord
 
   PURPOSES = %w[booking payment].freeze
 
-  belongs_to :client
+  belongs_to :patient
   has_many :appointments, dependent: :nullify
 
   validates :token, presence: true, uniqueness: true

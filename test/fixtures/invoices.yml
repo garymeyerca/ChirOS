@@ -1,6 +1,6 @@
 one:
   account: one
-  client: one
+  patient: one
   invoice_number: INV-2026-00001
   subtotal_cents: 15000
   tax_cents: 0
@@ -9,7 +9,7 @@ one:
 
 draft_invoice:
   account: one
-  client: two
+  patient: two
   invoice_number: INV-2026-00002
   subtotal_cents: 20000
   tax_cents: 1000
@@ -18,7 +18,7 @@ draft_invoice:
 
 paid_invoice:
   account: one
-  client: one
+  patient: one
   invoice_number: INV-2026-00003
   subtotal_cents: 15000
   tax_cents: 0
@@ -27,7 +27,7 @@ paid_invoice:
 
 invoice_account_two:
   account: two
-  client: client_account_two
+  patient: patient_account_two
   invoice_number: INV-2026-00004
   subtotal_cents: 15000
   tax_cents: 0

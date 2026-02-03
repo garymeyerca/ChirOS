@@ -18,11 +18,11 @@ class MultiTenantIsolationTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test "user cannot access clients from another account" do
+  test "user cannot access patients from another account" do
     sign_in(@user_one)
 
-    client = clients(:client_account_two)
-    get client_path(client)
+    patient = patients(:patient_account_two)
+    get patient_path(patient)
     assert_response :not_found
   end
 
@@ -44,16 +44,16 @@ class MultiTenantIsolationTest < ActionDispatch::IntegrationTest
     assert_select "[data-account-id='#{@account_two.id}']", count: 0
   end
 
-  test "clients index only shows current account clients" do
+  test "patients index only shows current account patients" do
     sign_in(@user_one)
 
-    get clients_path
+    get patients_path
     assert_response :success
 
-    # Verify we see account one client identifiers but not account two
-    assert_match "C-ABC123", response.body  # clients(:one)
-    assert_match "C-DEF456", response.body  # clients(:two)
-    assert_no_match "C-XYZ999", response.body  # client_account_two should not appear
+    # Verify we see account one patient identifiers but not account two
+    assert_match "P-ABC123", response.body  # patients(:one)
+    assert_match "P-DEF456", response.body  # patients(:two)
+    assert_no_match "P-XYZ999", response.body  # patient_account_two should not appear
   end
 
   private

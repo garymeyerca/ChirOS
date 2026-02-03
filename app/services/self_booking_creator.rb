@@ -72,7 +72,7 @@ class SelfBookingCreator
     requires_approval = account.self_booking_requires_approval?
 
     appointment = account.appointments.new(
-      client: client,
+      patient: client,
       user: selected_practitioner,
       service_type: @service_type,
       starts_at: @starts_at,
@@ -100,8 +100,8 @@ class SelfBookingCreator
     User.find(slot[:user_id]) if slot
   end
 
-  def client
-    @booking_token.client
+  def patient
+    @booking_token.patient
   end
 
   def account

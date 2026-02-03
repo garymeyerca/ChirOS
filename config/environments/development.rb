@@ -74,5 +74,5 @@ Rails.application.configure do
   # config.generators.apply_rubocop_autocorrect_after_generate!
 
   # Allow external host
-  config.hosts << "therapyos.spuzzed.com"
+  config.hosts << "chiros.spuzzed.com"
 end

@@ -47,7 +47,7 @@ class AppointmentTest < ActiveSupport::TestCase
     appointment = Appointment.new(
       account: accounts(:one),
       user: users(:practitioner),
-      client: clients(:one),
+      patient: patients(:one),
       service_type: service_types(:one),
       starts_at: 10.days.from_now,
       ends_at: 10.days.from_now + 1.hour

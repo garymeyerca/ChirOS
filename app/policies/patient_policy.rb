@@ -1,4 +1,4 @@
-class ClientPolicy < ApplicationPolicy
+class PatientPolicy < ApplicationPolicy
   def show?
     can_access_phi?
   end
