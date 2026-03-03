@@ -25,7 +25,7 @@ gem "acts_as_tenant", "~> 1.0"   # Multi-tenancy with row-level scoping
 gem "pundit", "~> 2.3"           # Authorization policies
 gem "aasm", "~> 5.5"             # State machines for appointments/notes
 gem "ice_cube", "~> 0.16"        # Recurring schedule expansion
-gem "stripe", "~> 10.0"          # Payment processing
+gem "stripe", "~> 18.4"          # Payment processing
 gem "money-rails", "~> 1.15"     # Money handling
 gem "lograge"                    # Structured logging
 gem "rack-attack"                # Rate limiting
